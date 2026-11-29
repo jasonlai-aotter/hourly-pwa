@@ -22,6 +22,7 @@
   --accent: #c4552a;
   --accent-soft: #f0ddd4;
   --line: #e0d8cc;
+  --danger: #a13818;
   --safe-top: env(safe-area-inset-top, 0px);
   --safe-bot: env(safe-area-inset-bottom, 0px);
 }
@@ -34,8 +35,6 @@ body {
   overflow-x: hidden;
 }
 
-.safe-top { height: calc(var(--safe-top) + 12px); }
-
 .topbar {
   position: sticky; top: 0; z-index: 10;
   background: var(--bg); border-bottom: 1px solid var(--line);
@@ -45,26 +44,18 @@ body {
 .topbar-title { font-size: 0.72rem; letter-spacing: 0.2em; color: var(--ink-light); text-transform: uppercase; }
 .sync-status {
   font-size: 0.7rem; padding: 4px 10px; border-radius: 20px;
-  background: var(--accent-soft); color: var(--accent);
+  background: var(--accent-soft); color: var(--accent); cursor: pointer;
 }
 .sync-status.syncing { background: #e6e0d4; color: var(--ink-light); }
-.sync-status.error { background: #f5d4c8; color: #a13818; }
+.sync-status.error { background: #f5d4c8; color: var(--danger); }
 
-.hero { padding: 24px 20px 16px; text-align: center; }
+.hero { padding: 18px 20px 14px; text-align: center; }
 .clock-display {
   font-family: 'DM Mono', 'SF Mono', 'Menlo', 'Courier New', monospace;
-  font-size: 4rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1;
+  font-size: 2.6rem; font-weight: 400; letter-spacing: -0.02em; line-height: 1;
   color: var(--ink); font-variant-numeric: tabular-nums;
 }
 .date-label { font-size: 0.75rem; color: var(--ink-light); letter-spacing: 0.1em; margin-top: 6px; }
-
-.progress-section { padding: 0 20px 20px; }
-.progress-meta {
-  display: flex; justify-content: space-between;
-  font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.06em; margin-bottom: 7px;
-}
-.progress-track { height: 5px; background: var(--line); border-radius: 3px; overflow: hidden; }
-.progress-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width 1s linear; }
 
 .tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 20px; }
 .tab {
@@ -76,34 +67,32 @@ body {
 }
 .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
 
-.page { display: none; padding: 20px; }
+.page { display: none; padding: 20px; max-width: 720px; margin: 0 auto; }
 .page.active { display: block; }
 
-.field { margin-bottom: 18px; }
+.field { margin-bottom: 16px; }
 .field label {
   display: block; font-size: 0.7rem; letter-spacing: 0.12em;
   color: var(--ink-light); text-transform: uppercase; margin-bottom: 8px;
 }
-textarea {
+.hint { font-size: 0.72rem; color: var(--ink-light); margin-top: 6px; line-height: 1.5; }
+textarea, .text-input {
   width: 100%; background: var(--surface);
   border: 1px solid var(--line); border-radius: 10px;
   padding: 12px 14px;
   font-family: inherit; font-size: 1rem; color: var(--ink);
-  resize: none; line-height: 1.6;
+  line-height: 1.6;
   -webkit-appearance: none; transition: border-color 0.2s;
 }
-textarea:focus { outline: none; border-color: var(--accent); }
+textarea { resize: none; min-height: 150px; overflow: hidden; }
+textarea:focus, .text-input:focus, select:focus, input[type=date]:focus { outline: none; border-color: var(--accent); }
 
-.mood-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.mood-btn {
-  background: var(--surface); border: 1px solid var(--line);
-  border-radius: 10px; padding: 10px 6px;
-  font-size: 0.82rem; text-align: center; cursor: pointer;
-  transition: all 0.15s; color: var(--ink);
-  font-family: inherit; line-height: 1.3;
-  -webkit-appearance: none;
+select, input[type=date] {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 10px; font-family: inherit; font-size: 0.85rem; color: var(--ink);
+  -webkit-appearance: none; appearance: none;
 }
-.mood-btn.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cat-select { width: 100%; padding: 10px 12px; font-size: 0.92rem; border-radius: 10px; }
 
 .submit-btn {
   width: 100%; padding: 16px;
@@ -116,22 +105,69 @@ textarea:focus { outline: none; border-color: var(--accent); }
 .submit-btn:active { background: var(--accent); }
 .submit-btn:disabled { opacity: 0.5; }
 
+.link-btn {
+  background: transparent; border: none; color: var(--accent);
+  font-family: inherit; font-size: 0.8rem; cursor: pointer; padding: 4px 0;
+  -webkit-appearance: none;
+}
+.review-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.review-count { font-size: 0.75rem; color: var(--ink-light); letter-spacing: 0.06em; }
+
+.title-card {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--accent-soft); border-radius: 10px; padding: 10px 12px; margin-bottom: 12px;
+}
+.title-card .text-input { padding: 6px 10px; font-size: 0.95rem; background: var(--surface); }
+.title-card .tag, .title-card .link-btn { font-size: 0.72rem; color: var(--accent); white-space: nowrap; }
+
+.item-card {
+  background: var(--surface); border: 1px solid var(--line);
+  border-radius: 10px; padding: 12px 14px; margin-bottom: 10px;
+}
+.item-card.invalid { border-color: var(--danger); }
+.item-text { font-size: 0.92rem; line-height: 1.55; white-space: pre-wrap; margin-bottom: 10px; word-break: break-word; }
+.chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+.chip {
+  background: var(--bg); border: 1px solid var(--line); border-radius: 16px;
+  padding: 5px 11px; font-family: inherit; font-size: 0.8rem; color: var(--ink);
+  cursor: pointer; -webkit-appearance: none;
+}
+.chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.item-meta { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.item-meta select { flex: 1 1 160px; min-width: 0; }
+.item-meta input[type=date] { flex: 0 0 auto; }
+.item-error { font-size: 0.75rem; color: var(--danger); margin-top: 6px; }
+.form-error { font-size: 0.8rem; color: var(--danger); margin: 4px 0 8px; min-height: 0; }
+
+.list-tools { margin-bottom: 14px; }
+.list-tools .text-input { padding: 9px 12px; font-size: 0.9rem; margin-bottom: 8px; }
+.filter-row { display: flex; gap: 6px; flex-wrap: wrap; }
+
 .log-entry {
   background: var(--surface); border: 1px solid var(--line);
   border-left: 3px solid var(--accent); border-radius: 0 10px 10px 0;
   padding: 14px 16px; margin-bottom: 12px;
 }
-.log-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.log-entry.auto { border-left-color: var(--line); }
+.log-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
 .log-time {
   font-family: 'DM Mono', 'SF Mono', 'Menlo', monospace;
-  font-size: 0.8rem; color: var(--accent); font-variant-numeric: tabular-nums;
+  font-size: 0.8rem; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap;
 }
-.log-mood-tag {
+.log-title { font-size: 0.85rem; font-weight: 500; flex: 1; }
+.log-tag {
   font-size: 0.7rem; background: var(--accent-soft); color: var(--accent);
-  padding: 3px 10px; border-radius: 10px;
+  padding: 3px 10px; border-radius: 10px; white-space: nowrap;
 }
-.log-task { font-size: 0.88rem; color: var(--ink); line-height: 1.5; margin-bottom: 4px; }
-.log-note { font-size: 0.78rem; color: var(--ink-light); line-height: 1.5; font-style: italic; }
+.log-task { font-size: 0.88rem; color: var(--ink); line-height: 1.5; margin-bottom: 4px; word-break: break-word; }
+.log-note { font-size: 0.78rem; color: var(--ink-light); line-height: 1.5; word-break: break-word; }
+.log-item { display: flex; gap: 8px; padding: 6px 0; border-top: 1px dashed var(--line); }
+.log-item:first-of-type { border-top: none; }
+.log-item-icon { flex: 0 0 auto; font-size: 0.85rem; line-height: 1.5; }
+.log-item-body { flex: 1; min-width: 0; }
+.log-item-text { font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+.log-item-meta { font-size: 0.7rem; color: var(--ink-light); margin-top: 2px; }
+.log-item-meta .due { color: var(--accent); }
 .log-empty { text-align: center; color: var(--ink-light); font-size: 0.85rem; padding: 40px 0; font-style: italic; }
 .log-day-divider {
   font-size: 0.72rem; color: var(--ink-light); letter-spacing: 0.1em;
@@ -189,7 +225,6 @@ textarea:focus { outline: none; border-color: var(--accent); }
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-/* ── Export modal ── */
 .export-overlay {
   position: fixed; inset: 0;
   background: rgba(44,36,22,0.5);
@@ -223,9 +258,7 @@ textarea:focus { outline: none; border-color: var(--accent); }
   color: var(--ink-light); text-transform: uppercase;
   margin-bottom: 10px;
 }
-.preset-grid {
-  display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px;
-}
+.preset-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
 .preset-btn {
   background: var(--bg); border: 1px solid var(--line);
   border-radius: 8px; padding: 8px 4px;
@@ -234,19 +267,9 @@ textarea:focus { outline: none; border-color: var(--accent); }
   transition: all 0.15s; -webkit-appearance: none;
 }
 .preset-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
-
-.date-row {
-  display: flex; align-items: center; gap: 10px;
-}
-.date-row input {
-  flex: 1; padding: 10px 12px;
-  background: var(--bg); border: 1px solid var(--line); border-radius: 8px;
-  font-family: inherit; font-size: 0.88rem;
-  color: var(--ink); -webkit-appearance: none;
-}
-.date-row input:focus { outline: none; border-color: var(--accent); }
+.date-row { display: flex; align-items: center; gap: 10px; }
+.date-row input { flex: 1; padding: 10px 12px; }
 .date-dash { color: var(--ink-light); font-size: 0.82rem; }
-
 .format-row { display: flex; gap: 6px; }
 .format-btn {
   flex: 1; padding: 10px 4px;
@@ -257,7 +280,6 @@ textarea:focus { outline: none; border-color: var(--accent); }
   -webkit-appearance: none;
 }
 .format-btn.selected { background: var(--accent); border-color: var(--accent); color: #fff; }
-
 .export-preview {
   background: var(--bg); border: 1px solid var(--line);
   border-radius: 8px; padding: 12px;
@@ -267,8 +289,6 @@ textarea:focus { outline: none; border-color: var(--accent); }
 </style>
 </head>
 <body>
-
-<div class="safe-top"></div>
 
 <div class="topbar">
   <div class="topbar-title">每小時回顧</div>
@@ -280,52 +300,48 @@ textarea:focus { outline: none; border-color: var(--accent); }
   <div class="date-label" id="date-label">&nbsp;</div>
 </div>
 
-<div class="progress-section">
-  <div class="progress-meta">
-    <span>本小時進度</span>
-    <span id="mins-left">--</span>
-  </div>
-  <div class="progress-track">
-    <div class="progress-fill" id="progress-fill" style="width:0%"></div>
-  </div>
-</div>
-
 <div class="tabs">
   <div class="tab active" onclick="switchTab('record')">📝 記錄</div>
   <div class="tab" onclick="switchTab('log')">📋 紀錄列表</div>
 </div>
 
 <div class="page active" id="page-record">
-  <div class="field">
-    <label>處理的事情</label>
-    <textarea id="task-input" rows="3" placeholder="例：整理設備標籤、回廠商信件…"></textarea>
-  </div>
-  <div class="field">
-    <label>進度與備注</label>
-    <textarea id="note-input" rows="2" placeholder="例：會議室 A/B 完成，C 待確認…"></textarea>
-  </div>
-  <div class="field">
-    <label>當下心情</label>
-    <div class="mood-grid" id="mood-grid">
-      <button class="mood-btn" data-mood="😊 順暢">😊<br>順暢</button>
-      <button class="mood-btn" data-mood="😐 普通">😐<br>普通</button>
-      <button class="mood-btn" data-mood="😩 疲累">😩<br>疲累</button>
-      <button class="mood-btn" data-mood="🔥 專注">🔥<br>專注</button>
-      <button class="mood-btn" data-mood="😤 有點煩">😤<br>有點煩</button>
-      <button class="mood-btn" data-mood="😅 忙亂">😅<br>忙亂</button>
+  <div id="compose">
+    <div class="field">
+      <label for="raw-input">記下來</label>
+      <textarea id="raw-input" rows="6" placeholder="一行一件事，開會時可以連續寫很多行&#10;&#10;總務會議 12/2&#10;要跟廠商確認尾牙桌椅數量 12/5&#10;明年二月飲水機保養時要問濾芯差異&#10;名片印製流程：&#10;- 先跟印刷廠要排版檔&#10;- 再送品牌中心校稿"></textarea>
+      <div class="hint">一行＝一件事。以「-」「•」「1.」開頭或縮排的行，會併入上一項。<br>第一行像「○○會議」會自動當成這批的標題。</div>
     </div>
+    <div class="field">
+      <label for="default-cat">這批的預設分類</label>
+      <select id="default-cat" class="cat-select"></select>
+    </div>
+    <button class="submit-btn" onclick="organize()">下一步：分類 →</button>
   </div>
-  <button class="submit-btn" id="submit-btn" onclick="submitEntry()">儲存這一小時</button>
+
+  <div id="review" style="display:none">
+    <div class="review-head">
+      <button class="link-btn" onclick="backToCompose()">← 返回修改</button>
+      <span class="review-count" id="review-count"></span>
+    </div>
+    <div id="review-title"></div>
+    <div id="review-list"></div>
+    <div class="form-error" id="review-error"></div>
+    <button class="submit-btn" id="submit-btn" onclick="submitEntry()">儲存</button>
+  </div>
   <div class="safe-bot"></div>
 </div>
 
 <div class="page" id="page-log">
+  <div class="list-tools">
+    <input type="search" class="text-input" id="search-input" placeholder="搜尋紀錄內容" oninput="renderLog()">
+    <div class="filter-row" id="filter-row"></div>
+  </div>
   <div id="log-list"></div>
   <button class="export-btn" onclick="openExportModal()">↓ 匯出紀錄</button>
   <div class="safe-bot"></div>
 </div>
 
-<!-- Export modal -->
 <div class="export-overlay" id="export-overlay" style="display:none">
   <div class="export-modal">
     <div class="export-header">
@@ -336,13 +352,13 @@ textarea:focus { outline: none; border-color: var(--accent); }
     <div class="export-section">
       <div class="export-label">快速選擇</div>
       <div class="preset-grid">
-        <button class="preset-btn" onclick="setPreset('today')">今天</button>
-        <button class="preset-btn" onclick="setPreset('yesterday')">昨天</button>
-        <button class="preset-btn" onclick="setPreset('week')">本週</button>
-        <button class="preset-btn" onclick="setPreset('lastweek')">上週</button>
-        <button class="preset-btn" onclick="setPreset('month')">本月</button>
-        <button class="preset-btn" onclick="setPreset('lastmonth')">上月</button>
-        <button class="preset-btn" onclick="setPreset('all')">全部</button>
+        <button class="preset-btn" data-preset="today" onclick="setPreset('today')">今天</button>
+        <button class="preset-btn" data-preset="yesterday" onclick="setPreset('yesterday')">昨天</button>
+        <button class="preset-btn" data-preset="week" onclick="setPreset('week')">本週</button>
+        <button class="preset-btn" data-preset="lastweek" onclick="setPreset('lastweek')">上週</button>
+        <button class="preset-btn" data-preset="month" onclick="setPreset('month')">本月</button>
+        <button class="preset-btn" data-preset="lastmonth" onclick="setPreset('lastmonth')">上月</button>
+        <button class="preset-btn" data-preset="all" onclick="setPreset('all')">全部</button>
       </div>
     </div>
 
@@ -384,23 +400,65 @@ textarea:focus { outline: none; border-color: var(--accent); }
 
 <script>
   const API_BASE = "https://diaryalarmclock.jason200081.workers.dev";
+  const DRAFT_KEY = 'hourly-draft-v3';
 
-  let selectedMood = '';
+  // 類型：會議標題另外處理，不在這裡
+  const TYPES = {
+    todo:   { label: '待辦', icon: '✅' },
+    remind: { label: '提醒', icon: '🔔' },
+    sop:    { label: 'SOP',  icon: '📘' },
+    log:    { label: '流水', icon: '📝' },
+  };
+  // 主領域 › 所屬專案（與 Notion 待辦看板一致；空字串＝交給每晚排程自動判斷）
+  const PROJECTS = {
+    '總務': ['尾牙籌備', '福利活動', 'Warming Party', '新辦資產盤點', 'AI導入／資產系統', '搬家／舊辦善後', '退租／契約', '日常庶務'],
+    '人資': ['招募人才', '規則辦法修訂', '績效考核', '勞資會議', '福利活動'],
+    '跨領域': [],
+  };
+  const TITLE_RE = /會議|紀錄|記錄|討論|週會|周會|晨會|月會|會報|面談|訪談|說明會/;
+  const CONT_RE = /^(\s+\S|\s*([-•*·‧]|\d{1,2}[.)、．]|[（(]\d{1,2}[)）]))/;
+
   let allEntries = [];
   let apiSecret = localStorage.getItem('api-secret') || '';
+  let draft = { title: '', items: [] };
+  let logFilter = 'all';
+  let saving = false;
 
+  const $ = id => document.getElementById(id);
+
+  // ── 基本工具 ──
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  function escBr(s) { return esc(s).replace(/\n/g, '<br>'); }
+  const pad2 = n => String(n).padStart(2, '0');
+  function fmtDate(d) { return `${d.getFullYear()}-${pad2(d.getMonth()+1)}-${pad2(d.getDate())}`; }
+  function startOfToday() { const n = new Date(); return new Date(n.getFullYear(), n.getMonth(), n.getDate()); }
+  function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+  function shortDue(due) { return due ? `${+due.slice(5,7)}/${+due.slice(8,10)}` : ''; }
+  function catLabel(i) { return i.domain + (i.project ? ' › ' + i.project : ''); }
+
+  function toast(msg) {
+    const t = $('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2000);
+  }
+
+  // ── 雲端 ──
   if (!apiSecret) {
-    document.getElementById('setup-overlay').style.display = 'flex';
+    $('setup-overlay').style.display = 'flex';
   } else {
     loadEntries();
   }
 
   function saveSetup() {
-    const v = document.getElementById('setup-secret').value.trim();
+    const v = $('setup-secret').value.trim();
     if (!v) { alert('請輸入密碼'); return; }
     apiSecret = v;
     localStorage.setItem('api-secret', v);
-    document.getElementById('setup-overlay').style.display = 'none';
+    $('setup-overlay').style.display = 'none';
     loadEntries();
   }
 
@@ -420,7 +478,7 @@ textarea:focus { outline: none; border-color: var(--accent); }
     if (res.status === 401) {
       localStorage.removeItem('api-secret');
       apiSecret = '';
-      document.getElementById('setup-overlay').style.display = 'flex';
+      $('setup-overlay').style.display = 'flex';
       throw new Error('Unauthorized');
     }
     if (!res.ok) throw new Error('API error: ' + res.status);
@@ -428,7 +486,7 @@ textarea:focus { outline: none; border-color: var(--accent); }
   }
 
   function setSyncStatus(state, text) {
-    const el = document.getElementById('sync-status');
+    const el = $('sync-status');
     el.className = 'sync-status' + (state ? ' ' + state : '');
     el.textContent = text;
   }
@@ -446,29 +504,13 @@ textarea:focus { outline: none; border-color: var(--accent); }
     }
   }
 
-  function toast(msg) {
-    const t = document.getElementById('toast');
-    t.textContent = msg;
-    t.classList.add('show');
-    setTimeout(() => t.classList.remove('show'), 2000);
-  }
-
+  // ── 時鐘 ──
   function tick() {
     const now = new Date();
-    const hh = String(now.getHours()).padStart(2,'0');
-    const mm = String(now.getMinutes()).padStart(2,'0');
-    const ss = String(now.getSeconds()).padStart(2,'0');
-    document.getElementById('clock').textContent = `${hh}:${mm}:${ss}`;
-
+    $('clock').textContent = `${pad2(now.getHours())}:${pad2(now.getMinutes())}:${pad2(now.getSeconds())}`;
     const days = ['日','一','二','三','四','五','六'];
-    document.getElementById('date-label').textContent =
-      `${now.getFullYear()}.${String(now.getMonth()+1).padStart(2,'0')}.${String(now.getDate()).padStart(2,'0')} 週${days[now.getDay()]}`;
-
-    const mins = now.getMinutes(), secs = now.getSeconds();
-    const elapsed = mins * 60 + secs;
-    document.getElementById('progress-fill').style.width = (elapsed/3600*100) + '%';
-    const rem = 60 - mins - (secs > 0 ? 1 : 0);
-    document.getElementById('mins-left').textContent = rem === 0 ? '即將提醒！' : `${rem} 分鐘後提醒`;
+    $('date-label').textContent =
+      `${now.getFullYear()}.${pad2(now.getMonth()+1)}.${pad2(now.getDate())} 週${days[now.getDay()]}`;
   }
 
   function switchTab(name) {
@@ -476,259 +518,492 @@ textarea:focus { outline: none; border-color: var(--accent); }
       t.classList.toggle('active', ['record','log'][i] === name);
     });
     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-    document.getElementById(`page-${name}`).classList.add('active');
+    $(`page-${name}`).classList.add('active');
     if (name === 'log' && apiSecret) loadEntries();
   }
 
-  document.getElementById('mood-grid').addEventListener('click', e => {
-    const btn = e.target.closest('.mood-btn');
-    if (!btn) return;
-    document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
-    btn.classList.add('selected');
-    selectedMood = btn.dataset.mood;
-  });
+  // ── 分類選單 ──
+  function catOptions(selected) {
+    let h = '';
+    Object.entries(PROJECTS).forEach(([dom, projs]) => {
+      h += `<optgroup label="${esc(dom)}">`;
+      const autoVal = `${dom}|`;
+      h += `<option value="${esc(autoVal)}"${autoVal === selected ? ' selected' : ''}>${esc(dom)}${projs.length ? '（專案自動判斷）' : ''}</option>`;
+      projs.forEach(p => {
+        const v = `${dom}|${p}`;
+        h += `<option value="${esc(v)}"${v === selected ? ' selected' : ''}>${esc(dom)} › ${esc(p)}</option>`;
+      });
+      h += '</optgroup>';
+    });
+    return h;
+  }
+  function splitCat(v) { const [domain, project = ''] = String(v || '總務|').split('|'); return { domain, project }; }
+
+  // ── 日期判讀 ──
+  const CN_NUM = { 一:1, 二:2, 三:3, 四:4, 五:5, 六:6, 七:7, 八:8, 九:9, 十:10, 十一:11, 十二:12 };
+  function toNum(s) { return /^\d+$/.test(s) ? +s : (CN_NUM[s] || 0); }
+
+  function parseDue(t) {
+    const today = startOfToday();
+    const y = today.getFullYear();
+    const future = d => (d < today ? new Date(d.getFullYear() + 1, d.getMonth(), d.getDate()) : d);
+    const monthPart = (yy, mo, part) => {
+      if (part === '中') return new Date(yy, mo, 15);
+      if (part === '底') return new Date(yy, mo + 1, 0);
+      return new Date(yy, mo, 1);
+    };
+    let m;
+    if ((m = t.match(/(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/))) return fmtDate(new Date(+m[1], +m[2]-1, +m[3]));
+    if ((m = t.match(/(?:^|[^\d\/])(\d{1,2})\/(\d{1,2})(?![\d\/])/)) && +m[1] >= 1 && +m[1] <= 12 && +m[2] >= 1 && +m[2] <= 31) {
+      return fmtDate(future(new Date(y, +m[1]-1, +m[2])));
+    }
+    if ((m = t.match(/(明年)?(\d{1,2}|十[一二]?|[一二三四五六七八九])月(\d{1,2})[日號号]/))) {
+      const mo = toNum(m[2]) - 1;
+      return fmtDate(m[1] ? new Date(y + 1, mo, +m[3]) : future(new Date(y, mo, +m[3])));
+    }
+    if ((m = t.match(/(明年)?(\d{1,2}|十[一二]?|[一二三四五六七八九])月(初|中|底)?/)) && (m[1] || m[3])) {
+      const mo = toNum(m[2]) - 1;
+      if (m[1]) return fmtDate(monthPart(y + 1, mo, m[3]));
+      const d = monthPart(y, mo, m[3]);
+      return fmtDate(d < today ? monthPart(y + 1, mo, m[3]) : d);
+    }
+    if ((m = t.match(/(下下|下|這|本)?(?:週|周|星期|禮拜)([一二三四五六日天])/))) {
+      const w = '一二三四五六'.indexOf(m[2]) + 1 || 7;
+      const iso = today.getDay() || 7;
+      let d;
+      if (m[1] === '下' || m[1] === '下下') {
+        d = addDays(today, (8 - iso) + (w - 1) + (m[1] === '下下' ? 7 : 0));
+      } else {
+        d = addDays(today, w - iso);
+        if (d < today) d = addDays(d, 7);
+      }
+      return fmtDate(d);
+    }
+    if (/(今天|今日)(之?前|內|下班|要|中午|晚上)/.test(t)) return fmtDate(today);
+    if (/明天|明日/.test(t)) return fmtDate(addDays(today, 1));
+    if (/後天/.test(t)) return fmtDate(addDays(today, 2));
+    if (/下個?月底/.test(t)) return fmtDate(new Date(y, today.getMonth() + 2, 0));
+    if (/下個?月中/.test(t)) return fmtDate(new Date(y, today.getMonth() + 1, 15));
+    if (/月底/.test(t)) return fmtDate(new Date(y, today.getMonth() + 1, 0));
+    if (/月中/.test(t)) {
+      const d = new Date(y, today.getMonth(), 15);
+      return fmtDate(d < today ? new Date(y, today.getMonth() + 1, 15) : d);
+    }
+    return '';
+  }
+
+  function guessType(t, due) {
+    if (/已(經)?(完成|處理|寄出|送出|交|回覆|更換|提供|通知)|完成了|搞定|弄好了/.test(t)) return 'log';
+    if (/SOP|流程|步驟|作法|做法|方法|注意事項|重點[:：]|先.{1,30}再/i.test(t)) return 'sop';
+    if (/記得|提醒|再問|到時|時要|之前要|前要|別忘/.test(t)) return due ? 'remind' : 'todo';
+    if (/要|需|請|確認|追蹤|跟進|問|寄|準備|聯絡|聯繫|提供|安排|處理|回覆|申請|預約|訂|買|約/.test(t)) return 'todo';
+    if (due) return 'todo';
+    return 'log';
+  }
+
+  // ── 記錄：步驟 1 → 步驟 2 ──
+  function joinContinuations(lines) {
+    const out = [];
+    lines.forEach(line => {
+      if (CONT_RE.test(line) && out.length) out[out.length - 1] += '\n' + line.trim();
+      else out.push(line.trim());
+    });
+    return out;
+  }
+
+  function organize() {
+    const rawLines = $('raw-input').value.split('\n').map(l => l.replace(/\s+$/, '')).filter(l => l.trim());
+    if (!rawLines.length) { alert('先寫點內容 😊'); return; }
+    let title = '';
+    if (rawLines.length >= 2 && !CONT_RE.test(rawLines[0]) && rawLines[0].length <= 40 && TITLE_RE.test(rawLines[0])) {
+      title = rawLines.shift().trim();
+    }
+    const { domain, project } = splitCat($('default-cat').value);
+    draft = {
+      title,
+      items: joinContinuations(rawLines).map(text => {
+        const due = parseDue(text);
+        return { text, type: guessType(text, due), domain, project, due };
+      }),
+    };
+    if (!draft.items.length && title) {
+      draft.items = [{ text: title, type: guessType(title, parseDue(title)), domain, project, due: parseDue(title) }];
+      draft.title = '';
+    }
+    $('compose').style.display = 'none';
+    $('review').style.display = 'block';
+    $('review-error').textContent = '';
+    renderReview();
+    window.scrollTo(0, 0);
+  }
+
+  function backToCompose() {
+    $('review').style.display = 'none';
+    $('compose').style.display = 'block';
+    autoGrow();
+  }
+
+  function renderReview() {
+    $('review-count').textContent = `共 ${draft.items.length} 項`;
+    $('review-title').innerHTML = draft.title ? `
+      <div class="title-card">
+        <span class="tag">📋 標題</span>
+        <input class="text-input" value="${esc(draft.title)}" oninput="draft.title=this.value">
+        <button class="link-btn" onclick="demoteTitle()">改成項目</button>
+      </div>` : '';
+    $('review-list').innerHTML = draft.items.map((it, i) => {
+      const needsDate = it.type === 'todo' || it.type === 'remind';
+      const invalid = it.type === 'remind' && !it.due;
+      return `
+      <div class="item-card${invalid ? ' invalid' : ''}">
+        <div class="item-text">${esc(it.text)}</div>
+        <div class="chip-row">
+          ${Object.entries(TYPES).map(([k, v]) =>
+            `<button class="chip${it.type === k ? ' on' : ''}" onclick="setType(${i},'${k}')">${v.icon} ${v.label}</button>`).join('')}
+        </div>
+        <div class="item-meta">
+          <select onchange="setCat(${i}, this.value)">${catOptions(`${it.domain}|${it.project}`)}</select>
+          ${needsDate ? `<input type="date" value="${esc(it.due)}" onchange="setDue(${i}, this.value)" aria-label="截止日">` : ''}
+        </div>
+        ${invalid ? '<div class="item-error">提醒需要日期，到期當天早上 9 點才會推 LINE</div>' : ''}
+        <div class="item-meta" style="margin-top:6px">
+          ${it.text.includes('\n') ? `<button class="link-btn" onclick="splitItem(${i})">拆成多項</button>` : ''}
+          ${i === 0 && !draft.title ? `<button class="link-btn" onclick="promoteTitle()">設為標題</button>` : ''}
+          <button class="link-btn" style="margin-left:auto;color:var(--ink-light)" onclick="removeItem(${i})">移除</button>
+        </div>
+      </div>`;
+    }).join('');
+    $('submit-btn').textContent = `儲存 ${draft.items.length} 項`;
+  }
+
+  function setType(i, type) { draft.items[i].type = type; $('review-error').textContent = ''; renderReview(); }
+  function setCat(i, v) { Object.assign(draft.items[i], splitCat(v)); }
+  function setDue(i, v) { draft.items[i].due = v; renderReview(); }
+  function removeItem(i) { draft.items.splice(i, 1); if (!draft.items.length) backToCompose(); else renderReview(); }
+  function splitItem(i) {
+    const base = draft.items[i];
+    const parts = base.text.split('\n').map(s => s.replace(/^\s*([-•*·‧]|\d{1,2}[.)、．]|[（(]\d{1,2}[)）])\s*/, '').trim()).filter(Boolean);
+    const items = parts.map(text => { const due = parseDue(text); return { text, type: guessType(text, due), domain: base.domain, project: base.project, due }; });
+    draft.items.splice(i, 1, ...items);
+    renderReview();
+  }
+  function demoteTitle() {
+    const text = draft.title.trim();
+    const base = draft.items[0] || { domain: '總務', project: '' };
+    if (text) { const due = parseDue(text); draft.items.unshift({ text, type: guessType(text, due), domain: base.domain, project: base.project, due }); }
+    draft.title = '';
+    renderReview();
+  }
+  function promoteTitle() {
+    if (draft.items.length < 2) return;
+    draft.title = draft.items.shift().text.split('\n')[0];
+    renderReview();
+  }
 
   async function submitEntry() {
-    if (!apiSecret) {
-      document.getElementById('setup-overlay').style.display = 'flex';
+    if (saving) return;
+    if (!apiSecret) { $('setup-overlay').style.display = 'flex'; return; }
+    if (!draft.items.length) { backToCompose(); return; }
+    if (draft.items.some(it => it.type === 'remind' && !it.due)) {
+      $('review-error').textContent = '有「提醒」還沒選日期';
       return;
     }
-    const task = document.getElementById('task-input').value.trim();
-    if (!task) { alert('請填寫處理的事情 😊'); return; }
-
-    const btn = document.getElementById('submit-btn');
-    btn.disabled = true;
-    btn.textContent = '儲存中…';
-
+    const items = draft.items.map(it => ({
+      text: it.text,
+      type: it.type,
+      domain: it.domain,
+      project: it.project,
+      due: (it.type === 'todo' || it.type === 'remind') ? (it.due || '') : '',
+    }));
+    const now = new Date();
+    const title = draft.title.trim();
     const entry = {
-      ts: new Date().toISOString(),
-      time: new Date().toTimeString().slice(0,5),
-      task,
-      note: document.getElementById('note-input').value.trim(),
-      mood: selectedMood,
+      ts: now.toISOString(),
+      time: now.toTimeString().slice(0, 5),
+      task: [title, ...items.map(i => i.text)].filter(Boolean).join('\n'),
+      note: '',
+      mood: '',
+      title,
+      items,
     };
 
+    saving = true;
+    const btn = $('submit-btn');
+    btn.disabled = true;
+    btn.textContent = '儲存中…';
     try {
       await apiCall('/api/save', 'POST', entry);
-      document.getElementById('task-input').value = '';
-      document.getElementById('note-input').value = '';
-      document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('selected'));
-      selectedMood = '';
-      btn.textContent = '✓ 已儲存';
-      toast('已同步到雲端 ☁️');
-      setTimeout(() => {
-        btn.textContent = '儲存這一小時';
-        btn.disabled = false;
-      }, 1500);
+      allEntries.push(entry);
+      $('raw-input').value = '';
+      clearDraft();
+      draft = { title: '', items: [] };
+      backToCompose();
+      toast(`已儲存 ${items.length} 項 ☁️`);
       loadEntries();
     } catch (e) {
-      btn.textContent = '儲存這一小時';
+      $('review-error').textContent = '儲存失敗，請檢查網路或密碼（內容還在，可以再按一次）';
+    } finally {
+      saving = false;
       btn.disabled = false;
-      alert('儲存失敗，請檢查網路或密碼');
+      btn.textContent = `儲存 ${draft.items.length} 項`;
     }
+  }
+
+  // ── 草稿自動保存（只存在這台裝置） ──
+  function saveDraft() {
+    try {
+      const raw = $('raw-input').value;
+      if (raw.trim()) localStorage.setItem(DRAFT_KEY, JSON.stringify({ raw, cat: $('default-cat').value }));
+      else localStorage.removeItem(DRAFT_KEY);
+    } catch (e) {}
+  }
+  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch (e) {} }
+  function restoreDraft() {
+    try {
+      const d = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+      if (d && d.raw) {
+        $('raw-input').value = d.raw;
+        if (d.cat) $('default-cat').value = d.cat;
+        toast('已還原上次沒存的草稿');
+      }
+    } catch (e) {}
+  }
+  function autoGrow() {
+    const ta = $('raw-input');
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(150, ta.scrollHeight + 2) + 'px';
+  }
+
+  // ── 紀錄列表 ──
+  const FILTERS = [
+    ['all', '全部'], ['todo', '✅ 待辦'], ['remind', '🔔 提醒'], ['sop', '📘 SOP'],
+    ['log', '📝 流水'], ['meeting', '📋 有標題'],
+  ];
+  function renderFilters() {
+    $('filter-row').innerHTML = FILTERS.map(([k, label]) =>
+      `<button class="chip${logFilter === k ? ' on' : ''}" onclick="setFilter('${k}')">${label}</button>`).join('');
+  }
+  function setFilter(k) { logFilter = k; renderFilters(); renderLog(); }
+
+  function entryText(e) {
+    return [e.title, e.task, e.note, ...(Array.isArray(e.items) ? e.items.map(i => i.text) : [])].join('\n').toLowerCase();
   }
 
   function renderLog() {
-    const list = document.getElementById('log-list');
-    if (!allEntries.length) {
-      list.innerHTML = '<div class="log-empty">尚無紀錄<br>第一筆等你來寫 ✦</div>';
+    const list = $('log-list');
+    const q = $('search-input').value.trim().toLowerCase();
+    const isAuto = e => e.mood === '🤖 自動';
+
+    const cards = [...allEntries]
+      .sort((a, b) => new Date(b.ts) - new Date(a.ts))
+      .map(e => {
+        if (q && !entryText(e).includes(q)) return null;
+        const items = Array.isArray(e.items) ? e.items : null;
+        if (logFilter === 'meeting' && !(items && e.title)) return null;
+        let shown = items;
+        if (items && !['all', 'meeting'].includes(logFilter)) {
+          shown = items.filter(i => i.type === logFilter);
+          if (!shown.length) return null;
+        }
+        if (!items && logFilter !== 'all') return null;
+        return { e, shown };
+      })
+      .filter(Boolean);
+
+    if (!cards.length) {
+      list.innerHTML = allEntries.length
+        ? '<div class="log-empty">沒有符合的紀錄</div>'
+        : '<div class="log-empty">尚無紀錄<br>第一筆等你來寫 ✦</div>';
       return;
     }
 
-    const sorted = [...allEntries].sort((a,b) => new Date(b.ts) - new Date(a.ts));
-    const groups = {};
-    sorted.forEach(e => {
-      const d = new Date(e.ts);
-      const key = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-      if (!groups[key]) groups[key] = [];
-      groups[key].push(e);
-    });
-
-    const todayKey = new Date().toISOString().slice(0,10);
-    list.innerHTML = Object.keys(groups).map(key => {
-      const label = key === todayKey ? `今天 · ${key}` : key;
-      return `
-        <div class="log-day-divider">${label}</div>
-        ${groups[key].map(e => `
+    const todayKey = fmtDate(new Date());
+    let lastDay = '';
+    list.innerHTML = cards.map(({ e, shown }) => {
+      const dayKey = fmtDate(new Date(e.ts));
+      let html = '';
+      if (dayKey !== lastDay) {
+        html += `<div class="log-day-divider">${dayKey === todayKey ? '今天 · ' + dayKey : dayKey}</div>`;
+        lastDay = dayKey;
+      }
+      if (shown) {
+        html += `
           <div class="log-entry">
             <div class="log-header">
-              <span class="log-time">${e.time}</span>
-              ${e.mood ? `<span class="log-mood-tag">${e.mood}</span>` : ''}
+              <span class="log-time">${esc(e.time)}</span>
+              ${e.title ? `<span class="log-title">📋 ${esc(e.title)}</span>` : '<span style="flex:1"></span>'}
+              <span class="log-tag">${e.items.length} 項</span>
             </div>
-            <div class="log-task">${esc(e.task)}</div>
-            ${e.note ? `<div class="log-note">${esc(e.note)}</div>` : ''}
-          </div>
-        `).join('')}
-      `;
+            ${shown.map(i => `
+              <div class="log-item">
+                <span class="log-item-icon">${(TYPES[i.type] || TYPES.log).icon}</span>
+                <div class="log-item-body">
+                  <div class="log-item-text">${esc(i.text)}</div>
+                  <div class="log-item-meta">${esc((TYPES[i.type] || TYPES.log).label)} · ${esc(catLabel(i))}${i.due ? ` · <span class="due">截止 ${shortDue(i.due)}</span>` : ''}</div>
+                </div>
+              </div>`).join('')}
+          </div>`;
+      } else {
+        html += `
+          <div class="log-entry${isAuto(e) ? ' auto' : ''}">
+            <div class="log-header">
+              <span class="log-time">${esc(e.time)}</span>
+              ${isAuto(e) ? '<span class="log-tag">🤖 自動回顧</span>' : ''}
+            </div>
+            <div class="log-task">${escBr(e.task)}</div>
+            ${e.note ? `<div class="log-note">${escBr(e.note)}</div>` : ''}
+          </div>`;
+      }
+      return html;
     }).join('');
   }
 
-  function esc(s) {
-    return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
-  }
-
-  // ── Export modal ──
+  // ── 匯出 ──
   let selectedFormat = 'txt';
 
   function openExportModal() {
     if (!allEntries.length) { alert('還沒有紀錄喔！'); return; }
-    document.getElementById('export-overlay').style.display = 'flex';
+    $('export-overlay').style.display = 'flex';
     setPreset('today');
   }
-
-  function closeExportModal() {
-    document.getElementById('export-overlay').style.display = 'none';
-  }
-
-  function fmtDate(d) {
-    return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
-  }
+  function closeExportModal() { $('export-overlay').style.display = 'none'; }
 
   function setPreset(preset) {
-    document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-    const btn = document.querySelector(`.preset-btn[onclick*="${preset}"]`);
-    if (btn) btn.classList.add('active');
-
+    document.querySelectorAll('.preset-btn').forEach(b => b.classList.toggle('active', b.dataset.preset === preset));
     const now = new Date();
     let from, to;
-
-    switch(preset) {
-      case 'today':
-        from = to = fmtDate(now); break;
-      case 'yesterday': {
-        const y = new Date(now); y.setDate(y.getDate()-1);
-        from = to = fmtDate(y); break;
-      }
+    switch (preset) {
+      case 'today': from = to = fmtDate(now); break;
+      case 'yesterday': from = to = fmtDate(addDays(now, -1)); break;
       case 'week': {
-        // 本週一 ~ 今天 (週一為一週開始)
         const day = now.getDay() || 7;
-        const mon = new Date(now); mon.setDate(now.getDate() - day + 1);
-        from = fmtDate(mon); to = fmtDate(now); break;
+        from = fmtDate(addDays(now, 1 - day)); to = fmtDate(now); break;
       }
       case 'lastweek': {
         const day = now.getDay() || 7;
-        const lastMon = new Date(now); lastMon.setDate(now.getDate() - day + 1 - 7);
-        const lastSun = new Date(lastMon); lastSun.setDate(lastMon.getDate() + 6);
-        from = fmtDate(lastMon); to = fmtDate(lastSun); break;
+        const lastMon = addDays(now, 1 - day - 7);
+        from = fmtDate(lastMon); to = fmtDate(addDays(lastMon, 6)); break;
       }
-      case 'month': {
-        const first = new Date(now.getFullYear(), now.getMonth(), 1);
-        from = fmtDate(first); to = fmtDate(now); break;
-      }
-      case 'lastmonth': {
-        const first = new Date(now.getFullYear(), now.getMonth()-1, 1);
-        const last = new Date(now.getFullYear(), now.getMonth(), 0);
-        from = fmtDate(first); to = fmtDate(last); break;
-      }
+      case 'month': from = fmtDate(new Date(now.getFullYear(), now.getMonth(), 1)); to = fmtDate(now); break;
+      case 'lastmonth':
+        from = fmtDate(new Date(now.getFullYear(), now.getMonth() - 1, 1));
+        to = fmtDate(new Date(now.getFullYear(), now.getMonth(), 0)); break;
       case 'all': {
-        if (allEntries.length) {
-          const sorted = [...allEntries].sort((a,b) => new Date(a.ts) - new Date(b.ts));
-          from = fmtDate(new Date(sorted[0].ts));
-          to = fmtDate(new Date(sorted[sorted.length-1].ts));
-        } else {
-          from = to = fmtDate(now);
-        }
+        const sorted = [...allEntries].sort((a, b) => new Date(a.ts) - new Date(b.ts));
+        from = fmtDate(new Date(sorted[0].ts));
+        to = fmtDate(new Date(sorted[sorted.length - 1].ts));
         break;
       }
     }
-
-    document.getElementById('date-from').value = from;
-    document.getElementById('date-to').value = to;
+    $('date-from').value = from;
+    $('date-to').value = to;
     updatePreview();
   }
 
   function selectFormat(fmt) {
     selectedFormat = fmt;
-    document.querySelectorAll('.format-btn').forEach(b => {
-      b.classList.toggle('selected', b.dataset.fmt === fmt);
-    });
+    document.querySelectorAll('.format-btn').forEach(b => b.classList.toggle('selected', b.dataset.fmt === fmt));
   }
 
   function getEntriesInRange() {
-    const from = document.getElementById('date-from').value;
-    const to = document.getElementById('date-to').value;
+    const from = $('date-from').value;
+    const to = $('date-to').value;
     if (!from || !to) return [];
     const fromTs = new Date(from + 'T00:00:00').getTime();
     const toTs = new Date(to + 'T23:59:59').getTime();
     return allEntries
-      .filter(e => {
-        const t = new Date(e.ts).getTime();
-        return t >= fromTs && t <= toTs;
-      })
-      .sort((a,b) => new Date(a.ts) - new Date(b.ts));
+      .filter(e => { const t = new Date(e.ts).getTime(); return t >= fromTs && t <= toTs; })
+      .sort((a, b) => new Date(a.ts) - new Date(b.ts));
   }
 
   function updatePreview(fromUserInput) {
-    // 自訂日期變動時清除 preset 高亮
-    if (fromUserInput) {
-      document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
-    }
+    if (fromUserInput) document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
     const entries = getEntriesInRange();
-    const preview = document.getElementById('export-preview');
-    const btn = document.getElementById('export-confirm');
-
+    const btn = $('export-confirm');
     if (!entries.length) {
-      preview.textContent = '此區間內沒有紀錄';
+      $('export-preview').textContent = '此區間內沒有紀錄';
       btn.textContent = '無紀錄可下載';
       btn.disabled = true;
       return;
     }
-
-    const days = new Set(entries.map(e => e.ts.slice(0,10))).size;
-    preview.innerHTML = `共 <strong>${entries.length}</strong> 筆紀錄，跨 <strong>${days}</strong> 天<br>
-      最早：${entries[0].ts.slice(0,10)} ${entries[0].time}<br>
-      最晚：${entries[entries.length-1].ts.slice(0,10)} ${entries[entries.length-1].time}`;
+    const days = new Set(entries.map(e => fmtDate(new Date(e.ts)))).size;
+    const itemCount = entries.reduce((n, e) => n + (Array.isArray(e.items) ? e.items.length : 1), 0);
+    const first = entries[0], last = entries[entries.length - 1];
+    $('export-preview').innerHTML = `共 <strong>${entries.length}</strong> 筆紀錄（<strong>${itemCount}</strong> 項），跨 <strong>${days}</strong> 天<br>
+      最早：${fmtDate(new Date(first.ts))} ${esc(first.time)}<br>
+      最晚：${fmtDate(new Date(last.ts))} ${esc(last.time)}`;
     btn.textContent = `下載 ${entries.length} 筆紀錄`;
     btn.disabled = false;
+  }
+
+  function flattenRows(entries) {
+    const rows = [];
+    entries.forEach(e => {
+      const date = fmtDate(new Date(e.ts));
+      if (Array.isArray(e.items)) {
+        e.items.forEach(i => rows.push({
+          date, time: e.time, title: e.title || '',
+          type: (TYPES[i.type] || TYPES.log).label, domain: i.domain, project: i.project || '',
+          due: i.due || '', text: i.text,
+        }));
+      } else {
+        rows.push({
+          date, time: e.time, title: '',
+          type: e.mood === '🤖 自動' ? '自動回顧' : '', domain: '', project: '', due: '',
+          text: e.task + (e.note ? '\n' + e.note : ''),
+        });
+      }
+    });
+    return rows;
+  }
+
+  function itemLine(i) {
+    const meta = [catLabel(i), i.due ? '截止 ' + shortDue(i.due) : ''].filter(Boolean).join('，');
+    return `${(TYPES[i.type] || TYPES.log).icon} ${i.text}（${meta}）`;
   }
 
   function doExport() {
     const entries = getEntriesInRange();
     if (!entries.length) return;
-    const from = document.getElementById('date-from').value;
-    const to = document.getElementById('date-to').value;
+    const from = $('date-from').value;
+    const to = $('date-to').value;
     const rangeLabel = from === to ? from : `${from}_to_${to}`;
-
     let content, ext, mime;
 
     if (selectedFormat === 'txt') {
-      const lines = entries.map(e => {
-        const ds = e.ts.slice(0,10);
-        return `[${ds} ${e.time}]${e.mood ? ' ' + e.mood : ''}\n${e.task}${e.note ? '\n→ ' + e.note : ''}`;
+      const blocks = entries.map(e => {
+        const head = `[${fmtDate(new Date(e.ts))} ${e.time}]${e.title ? ' ' + e.title : ''}`;
+        if (Array.isArray(e.items)) return head + '\n' + e.items.map(i => '  ' + itemLine(i)).join('\n');
+        return head + '\n' + e.task + (e.note ? '\n→ ' + e.note : '');
       });
-      content = `每小時回顧 ${from} ～ ${to}\n${'─'.repeat(28)}\n共 ${entries.length} 筆\n\n` + lines.join('\n\n');
+      content = `每小時回顧 ${from} ～ ${to}\n${'─'.repeat(28)}\n共 ${entries.length} 筆\n\n` + blocks.join('\n\n');
       ext = 'txt'; mime = 'text/plain';
     } else if (selectedFormat === 'md') {
-      // 依日期分組
       const groups = {};
-      entries.forEach(e => {
-        const k = e.ts.slice(0,10);
-        if (!groups[k]) groups[k] = [];
-        groups[k].push(e);
-      });
+      entries.forEach(e => { const k = fmtDate(new Date(e.ts)); (groups[k] = groups[k] || []).push(e); });
       const parts = [`# 每小時回顧 ${from} ～ ${to}`, `共 ${entries.length} 筆紀錄\n`];
       Object.keys(groups).sort().forEach(k => {
         parts.push(`\n## ${k}\n`);
         groups[k].forEach(e => {
-          parts.push(`### ${e.time}${e.mood ? ' ' + e.mood : ''}`);
-          parts.push(`- **事項**: ${e.task}`);
-          if (e.note) parts.push(`- **備注**: ${e.note}`);
+          parts.push(`### ${e.time}${e.title ? ' ' + e.title : ''}`);
+          if (Array.isArray(e.items)) {
+            e.items.forEach(i => {
+              const meta = [catLabel(i), i.due ? '截止 ' + i.due : ''].filter(Boolean).join('｜');
+              parts.push(`- **${(TYPES[i.type] || TYPES.log).label}**｜${meta}：${i.text.replace(/\n/g, '\n  ')}`);
+            });
+          } else {
+            parts.push(`- **事項**: ${e.task}`);
+            if (e.note) parts.push(`- **備註**: ${e.note}`);
+          }
           parts.push('');
         });
       });
       content = parts.join('\n');
       ext = 'md'; mime = 'text/markdown';
-    } else { // csv
-      const rows = [['日期','時間','心情','處理事項','進度備注']];
-      entries.forEach(e => {
-        const ds = e.ts.slice(0,10);
-        rows.push([ds, e.time, e.mood || '', e.task, e.note || '']);
-      });
-      content = rows.map(r => r.map(c =>
-        `"${String(c).replace(/"/g,'""')}"`
-      ).join(',')).join('\n');
-      // BOM for Excel UTF-8 compatibility
-      content = '\uFEFF' + content;
+    } else {
+      const rows = [['日期', '時間', '標題', '類型', '主領域', '所屬專案', '截止日', '內容']];
+      flattenRows(entries).forEach(r => rows.push([r.date, r.time, r.title, r.type, r.domain, r.project, r.due, r.text]));
+      content = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
       ext = 'csv'; mime = 'text/csv';
     }
 
@@ -739,22 +1014,27 @@ textarea:focus { outline: none; border-color: var(--accent); }
     a.download = `hourly-${rangeLabel}.${ext}`;
     a.click();
     URL.revokeObjectURL(url);
-
     toast(`已下載 ${entries.length} 筆紀錄 ✓`);
     closeExportModal();
   }
 
+  // ── 啟動 ──
+  $('default-cat').innerHTML = catOptions('總務|');
+  $('raw-input').addEventListener('input', () => { autoGrow(); saveDraft(); });
+  $('default-cat').addEventListener('change', saveDraft);
+  $('raw-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); organize(); }
+  });
+  restoreDraft();
+  autoGrow();
+  renderFilters();
+
   try {
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(()=>{});
-    }
-  } catch(e) {}
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+  } catch (e) {}
 
   tick();
   setInterval(tick, 1000);
-
-  // 移除每 60 秒自動刷新，避免燒 KV 額度
-  // 資料只在使用者主動切換到「紀錄列表」或儲存新紀錄時載入
 </script>
 </body>
 </html>
