@@ -300,12 +300,6 @@ input, textarea, select { font-family: inherit; color: inherit; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 .desktop-only { display: none; }
-.keys { margin-top: 22px; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 12px; color: var(--text2); }
-kbd {
-  display: inline-block; min-width: 18px; padding: 0 5px; margin-right: 3px; text-align: center;
-  font-family: inherit; font-size: 11px; line-height: 18px; color: var(--text);
-  background: var(--card); border: 0.5px solid var(--text3); border-bottom-width: 1.5px; border-radius: 4px;
-}
 
 /* ── 電腦版：左邊寫、右邊看 ── */
 @media (min-width: 900px) {
@@ -313,7 +307,6 @@ kbd {
   body, body.on-log { background: var(--bg); font-size: 15px; }
   .mobile-only, .tabbar { display: none; }
   .desktop-only { display: block; }
-  .keys.desktop-only { display: grid; }
   .shell { display: grid; grid-template-columns: minmax(460px, 600px) minmax(0, 1fr); height: 100vh; }
   .docbar.desktop-only { display: flex; }
   .row-tools { display: none; }
@@ -399,17 +392,6 @@ kbd {
     <button class="add-row" type="button" onclick="addRowAtEnd()"><span id="add-ico"></span>新增項目</button>
     <div class="form-error" id="form-error"></div>
     <p class="tip mobile-only">點圓圈可以打勾。點一行，下方會出現工具列，可以改成提醒、SOP、筆記，或變成上一項的細節、設日期。寫到「12/5」「下週五」這類日期會自動帶入。</p>
-    <div class="keys desktop-only">
-      <div><kbd>Enter</kbd> 下一行</div>
-      <div><kbd>Tab</kbd> 變成細節</div>
-      <div><kbd>Shift</kbd><kbd>Tab</kbd> 取消細節</div>
-      <div><kbd>Alt</kbd><kbd>1</kbd>–<kbd>5</kbd> 待辦／提醒／SOP／筆記／小標</div>
-      <div><kbd>Alt</kbd><kbd>Enter</kbd> 打勾完成</div>
-      <div><kbd>Alt</kbd><kbd>↑</kbd><kbd>↓</kbd> 移動這行</div>
-      <div><kbd>Ctrl</kbd><kbd>S</kbd> 儲存</div>
-      <div><kbd>Ctrl</kbd><kbd>K</kbd> 搜尋紀錄</div>
-      <div><kbd>Ctrl</kbd><kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd> 粗體／斜體／底線</div>
-    </div>
     <p class="tip desktop-only">寫到「12/5」「下週五」「12月中」這類日期會自動帶入，不用另外選。</p>
   </div>
 </section>
