@@ -151,6 +151,7 @@ input, textarea, select { font-family: inherit; color: inherit; }
 
 /* ── 紀錄頁 ── */
 .large-title { font-size: 34px; font-weight: 700; letter-spacing: -0.5px; padding: 4px 0 10px; }
+#page-log .wrap { padding-top: calc(var(--safe-top) + 14px); }
 .search {
   display: flex; align-items: center; gap: 6px; height: 36px; padding: 0 10px;
   border-radius: 10px; background: var(--fill); color: var(--text2); margin-bottom: 10px;
@@ -245,16 +246,71 @@ input, textarea, select { font-family: inherit; color: inherit; }
   padding: 10px 18px; border-radius: 20px; transition: all 0.25s; white-space: nowrap;
 }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+.desktop-only { display: none; }
+.keys { margin-top: 22px; grid-template-columns: 1fr 1fr; gap: 6px 16px; font-size: 12px; color: var(--text2); }
+kbd {
+  display: inline-block; min-width: 18px; padding: 0 5px; margin-right: 3px; text-align: center;
+  font-family: inherit; font-size: 11px; line-height: 18px; color: var(--text);
+  background: var(--card); border: 0.5px solid var(--text3); border-bottom-width: 1.5px; border-radius: 4px;
+}
+
+/* ── 電腦版：左邊寫、右邊看 ── */
+@media (min-width: 900px) {
+  html, body { height: 100%; overflow: hidden; }
+  body, body.on-log { background: var(--bg); font-size: 15px; }
+  .mobile-only, .tabbar { display: none; }
+  .desktop-only { display: block; }
+  .keys.desktop-only { display: grid; }
+  .shell { display: grid; grid-template-columns: minmax(440px, 560px) minmax(0, 1fr); height: 100vh; }
+  .page, .page.active { display: block; height: 100vh; overflow-y: auto; padding-bottom: 40px; }
+  #page-record { background: var(--card); border-right: 0.5px solid var(--sep); }
+  .nav { padding: 12px 28px 8px; min-height: 48px; }
+  .wrap { padding: 0 28px; }
+  #page-log .wrap { max-width: 860px; padding-top: 12px; }
+  .title-input { font-size: 26px; }
+  .row { padding: 8px 0 7px; gap: 10px; }
+  .row::after { left: 32px; }
+  .row.sub { padding: 1px 0 6px 32px; }
+  .row.head { padding-top: 18px; padding-bottom: 4px; }
+  .row-ico { width: 22px; height: 22px; flex-basis: 22px; margin-top: -2px; }
+  .circ { width: 19px; height: 19px; }
+  .row-text { font-size: 15px; }
+  .row.sub .row-text { font-size: 14px; }
+  .row.head .row-text { font-size: 17px; }
+  .row-meta { font-size: 12px; }
+  .row-tools { padding-left: 32px; flex-wrap: wrap; overflow: visible; }
+  .tool { height: 26px; font-size: 12px; padding: 0 9px; }
+  .tool:hover { filter: brightness(0.95); }
+  .add-row { font-size: 15px; padding: 10px 0; }
+  .large-title { font-size: 26px; padding-top: 6px; }
+  .search { height: 32px; }
+  .search input { font-size: 15px; }
+  .chip { height: 28px; font-size: 13px; }
+  .chip:hover:not(.on) { background: var(--fill); }
+  .card { padding: 10px 18px 2px; }
+  .card-title { font-size: 15px; }
+  .li { padding: 7px 0; }
+  .li-text { font-size: 15px; }
+  .li-detail { font-size: 13px; }
+  .li-meta { font-size: 12px; }
+  .li-ico .circ { width: 17px; height: 17px; }
+  .toast { bottom: 24px; left: auto; right: 24px; transform: translateY(10px); }
+  .toast.show { transform: translateY(0); }
+  .sheet-bg { align-items: center; }
+  .sheet { border-radius: 14px; max-width: 480px; }
+  .grabber { display: none; }
+}
 </style>
 </head>
 <body>
 
-<header class="nav">
-  <div class="sync syncing" id="sync" onclick="resetAuth()"><span class="sync-dot"></span><span id="sync-text">連線中</span></div>
-  <button class="nav-btn dim" id="save-btn" onclick="submitEntry()">儲存</button>
-</header>
-
+<div class="shell">
 <section class="page active" id="page-record">
+  <header class="nav">
+    <div class="sync syncing" id="sync" onclick="resetAuth()" title="點一下可以重設連線密碼"><span class="sync-dot"></span><span id="sync-text">連線中</span></div>
+    <button class="nav-btn dim" id="save-btn" onclick="submitEntry()" title="儲存（Ctrl+S）">儲存</button>
+  </header>
   <div class="wrap">
     <div class="rec-date">
       <span id="rec-date"></span><span class="m-sep">·</span>
@@ -264,7 +320,18 @@ input, textarea, select { font-family: inherit; color: inherit; }
     <div id="rows"></div>
     <button class="add-row" type="button" onclick="addRowAtEnd()"><span id="add-ico"></span>新增項目</button>
     <div class="form-error" id="form-error"></div>
-    <p class="tip">點圓圈可以打勾。點一行，下方會出現工具列，可以改成提醒、SOP、筆記，或變成上一項的細節、設日期。寫到「12/5」「下週五」這類日期會自動帶入。</p>
+    <p class="tip mobile-only">點圓圈可以打勾。點一行，下方會出現工具列，可以改成提醒、SOP、筆記，或變成上一項的細節、設日期。寫到「12/5」「下週五」這類日期會自動帶入。</p>
+    <div class="keys desktop-only">
+      <div><kbd>Enter</kbd> 下一行</div>
+      <div><kbd>Tab</kbd> 變成細節</div>
+      <div><kbd>Shift</kbd><kbd>Tab</kbd> 取消細節</div>
+      <div><kbd>Alt</kbd><kbd>1</kbd>–<kbd>5</kbd> 待辦／提醒／SOP／筆記／小標</div>
+      <div><kbd>Alt</kbd><kbd>Enter</kbd> 打勾完成</div>
+      <div><kbd>Alt</kbd><kbd>↑</kbd><kbd>↓</kbd> 移動這行</div>
+      <div><kbd>Ctrl</kbd><kbd>S</kbd> 儲存</div>
+      <div><kbd>Ctrl</kbd><kbd>K</kbd> 搜尋紀錄</div>
+    </div>
+    <p class="tip desktop-only">寫到「12/5」「下週五」「12月中」這類日期會自動帶入，不用另外選。</p>
   </div>
 </section>
 
@@ -277,6 +344,7 @@ input, textarea, select { font-family: inherit; color: inherit; }
     <button class="export-link" onclick="openExportModal()">匯出紀錄</button>
   </div>
 </section>
+</div>
 
 <nav class="tabbar">
   <button class="tab active" data-tab="record" onclick="switchTab('record')"><span id="tab-ico-record"></span>記錄</button>
@@ -623,6 +691,7 @@ input, textarea, select { font-family: inherit; color: inherit; }
     </div>`;
   }
 
+  function singleLine(ta) { return ta.clientHeight < parseFloat(getComputedStyle(ta).lineHeight) * 1.6; }
   function autoSize(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
   function rowTa(i) { return $('rows').querySelector(`.row-text[data-i="${i}"]`); }
 
@@ -732,6 +801,33 @@ input, textarea, select { font-family: inherit; color: inherit; }
     renderRows(i, caret);
   }
 
+  // 移動一行；頂層項目連同底下的細節一起搬
+  function blockEnd(i) {
+    let j = i + 1;
+    if (!rows[i].sub) while (j < rows.length && rows[j].sub) j++;
+    return j;
+  }
+  function moveRow(i, dir, caret) {
+    const r = rows[i];
+    const end = blockEnd(i);
+    const block = rows.slice(i, end);
+    if (dir < 0) {
+      if (i === 0) return;
+      let p = i - 1;
+      if (!r.sub) while (p > 0 && rows[p].sub) p--;
+      rows.splice(i, block.length);
+      rows.splice(p, 0, ...block);
+      renderRows(p, caret);
+    } else {
+      if (end >= rows.length) return;
+      const nextEnd = r.sub ? end + 1 : blockEnd(end);
+      rows.splice(i, block.length);
+      const at = nextEnd - block.length;
+      rows.splice(at, 0, ...block);
+      renderRows(at, caret);
+    }
+  }
+
   function tapIcon(i) {
     const r = rows[i];
     if (!r.sub && r.type === 'todo' && r.text.trim()) {
@@ -813,7 +909,29 @@ input, textarea, select { font-family: inherit; color: inherit; }
     const ta = e.target.closest('.row-text');
     if (!ta || e.isComposing || e.keyCode === 229) return;
     const i = +ta.dataset.i;
-    if (e.key === 'Enter' && !e.shiftKey) {
+    const r0 = rows[i];
+    if (e.altKey && /^Digit[1-5]$/.test(e.code)) {
+      e.preventDefault();
+      r0.type = ['todo', 'remind', 'sop', 'log', 'head'][+e.code.slice(5) - 1];
+      r0.sub = 0; r0.done = false; r0.auto = false;
+      renderRows(i, ta.selectionStart);
+    } else if (e.altKey && e.key === 'Enter') {
+      e.preventDefault();
+      if (!r0.sub && r0.type !== 'head' && r0.text.trim()) {
+        r0.done = r0.type === 'todo' ? !r0.done : true;
+        r0.type = 'todo'; r0.auto = false;
+        renderRows(i, ta.selectionStart);
+      }
+    } else if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
+      e.preventDefault();
+      moveRow(i, e.key === 'ArrowUp' ? -1 : 1, ta.selectionStart);
+    } else if (e.key === 'ArrowUp' && !e.shiftKey && ta.selectionStart === ta.selectionEnd && (ta.selectionStart === 0 || singleLine(ta))) {
+      e.preventDefault();
+      if (i > 0) focusRow(i - 1, ta.selectionStart); else $('title-input').focus();
+    } else if (e.key === 'ArrowDown' && !e.shiftKey && ta.selectionStart === ta.selectionEnd && (ta.selectionStart === ta.value.length || singleLine(ta)) && i < rows.length - 1) {
+      e.preventDefault();
+      focusRow(i + 1, ta.selectionStart);
+    } else if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
       splitAt(i, ta.selectionStart);
     } else if (e.key === 'Backspace' && ta.selectionStart === 0 && ta.selectionEnd === 0) {
@@ -835,7 +953,20 @@ input, textarea, select { font-family: inherit; color: inherit; }
 
   $('title-input').addEventListener('input', e => { autoSize(e.target); updateSaveBtn(); saveDraft(); });
   $('title-input').addEventListener('keydown', e => {
-    if (e.key === 'Enter' && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); focusRow(0, 0); }
+    if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.isComposing && e.keyCode !== 229) { e.preventDefault(); focusRow(0, 0); }
+    if (e.key === 'ArrowDown' && $('title-input').selectionStart === $('title-input').value.length) { e.preventDefault(); focusRow(0, 0); }
+  });
+
+  const isDesktop = () => window.matchMedia('(min-width: 900px)').matches;
+  document.addEventListener('keydown', e => {
+    const mod = e.ctrlKey || e.metaKey;
+    if (mod && (e.key === 's' || e.key === 'S' || e.key === 'Enter')) { e.preventDefault(); submitEntry(); return; }
+    if (e.key === 'Escape' && $('export-overlay').style.display !== 'none') { closeExportModal(); return; }
+    if ((mod && (e.key === 'k' || e.key === 'K')) || (e.key === '/' && !mod && !e.target.closest('input, textarea, select'))) {
+      e.preventDefault();
+      if (!isDesktop()) switchTab('log');
+      $('search-input').focus();
+    }
   });
   function syncCatLabel() { $('cat-label').textContent = catLabel(baseCat()); }
   $('default-cat').addEventListener('change', () => { syncCatLabel(); renderRows(-1); });
@@ -943,6 +1074,7 @@ input, textarea, select { font-family: inherit; color: inherit; }
       document.activeElement && document.activeElement.blur && document.activeElement.blur();
       toast(`已儲存 ${built.items.length} 項`);
       loadEntries();
+      if (isDesktop()) $('title-input').focus();
     } catch (e) {
       $('form-error').textContent = '儲存失敗，請檢查網路。內容還在，可以再按一次儲存。';
     } finally {
@@ -1023,6 +1155,7 @@ input, textarea, select { font-family: inherit; color: inherit; }
     const cards = [...allEntries]
       .sort((a, b) => new Date(b.ts) - new Date(a.ts))
       .map(e => {
+        if (isAuto(e)) return null;
         if (q && !entryText(e).includes(q)) return null;
         const items = Array.isArray(e.items) ? e.items : null;
         if (logFilter === 'meeting') return items && e.title ? { e, shown: items } : null;
@@ -1230,7 +1363,10 @@ input, textarea, select { font-family: inherit; color: inherit; }
     renderFilters();
     if (restored) toast('已還原上次沒存的內容');
     if (!apiSecret) $('setup-overlay').style.display = 'flex';
-    else loadEntries();
+    else {
+      loadEntries();
+      if (isDesktop()) restored ? focusRow(rows.length - 1) : $('title-input').focus();
+    }
     try {
       if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
     } catch (e) {}
