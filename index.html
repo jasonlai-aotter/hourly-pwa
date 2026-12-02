@@ -109,7 +109,59 @@ input, textarea, select { font-family: inherit; color: inherit; }
   display: block; width: 100%; border: none; background: transparent; resize: none; overflow: hidden;
   font-size: 17px; line-height: 1.35; padding: 0; outline: none; color: var(--text);
 }
-.row-text::placeholder { color: var(--text3); }
+.row-text { white-space: pre-wrap; word-break: break-word; min-height: 1.35em; cursor: text; -webkit-user-select: text; user-select: text; }
+.row-text:empty::before { content: attr(data-ph); color: var(--text3); pointer-events: none; }
+.row-text b, .li-text b, .li-detail b, .legacy b { font-weight: 700; }
+.ico-num { font-size: 15px; color: var(--text2); font-variant-numeric: tabular-nums; min-width: 20px; text-align: right; }
+.row.sub .ico-num { font-size: 13px; }
+.tc-red { color: #D93025; } .tc-orange { color: #E8710A; } .tc-green { color: #188038; }
+.tc-blue { color: #1A73E8; } .tc-purple { color: #8430CE; } .tc-gray { color: #80868B; }
+.hl-yellow, .hl-green, .hl-blue, .hl-pink, .hl-orange { color: #1C1C1E; border-radius: 2px; padding: 0 1px; }
+.hl-yellow { background: #FFF176; } .hl-green { background: #C8F7C5; } .hl-blue { background: #CDE7FF; }
+.hl-pink { background: #FFD6E8; } .hl-orange { background: #FFE0B2; }
+@media (prefers-color-scheme: dark) {
+  .tc-red { color: #F28B82; } .tc-orange { color: #FCAD70; } .tc-green { color: #81C995; }
+  .tc-blue { color: #8AB4F8; } .tc-purple { color: #C58AF9; } .tc-gray { color: #BDC1C6; }
+}
+
+/* ── 頂部固定區（狀態列＋電腦版格式工具列） ── */
+.topstack {
+  position: sticky; top: 0; z-index: 20; background: var(--bar);
+  -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px);
+}
+.topstack .nav { position: static; background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.docbar {
+  --db-bg: #EDF2FA; --db-hover: rgba(68, 71, 70, 0.08); --db-on: #D3E3FD; --db-on-text: #041E49;
+  position: relative; align-items: center; gap: 1px; flex-wrap: wrap;
+  margin: 0 16px 10px; padding: 4px 8px; border-radius: 22px; background: var(--db-bg); color: #444746;
+}
+@media (prefers-color-scheme: dark) {
+  .docbar { --db-bg: #2A2F37; --db-hover: rgba(255, 255, 255, 0.08); --db-on: #3B4D6B; --db-on-text: #D3E3FD; color: #C4C7C5; }
+}
+.db-btn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 2px;
+  min-width: 28px; height: 28px; padding: 0 4px; border-radius: 4px; color: inherit; font-size: 14px; cursor: pointer;
+}
+.db-btn:hover { background: var(--db-hover); }
+.db-btn.on { background: var(--db-on); color: var(--db-on-text); }
+.db-btn input[type=date] { position: absolute; inset: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
+.db-style { min-width: 84px; justify-content: space-between; padding: 0 6px 0 8px; font-size: 13px; }
+.db-sep { width: 1px; height: 20px; background: rgba(128, 128, 128, 0.35); margin: 0 5px; }
+.db-a { display: inline-flex; flex-direction: column; align-items: center; font-size: 15px; font-weight: 500; line-height: 1; }
+.db-bar { display: block; width: 16px; height: 3px; margin-top: 2px; border-radius: 1px; background: currentColor; }
+.docbar.idle .db-btn:not(.db-style) { opacity: 0.45; }
+.db-menu {
+  position: absolute; top: 38px; z-index: 40; min-width: 120px; padding: 6px;
+  background: var(--card); border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+.db-menu[hidden] { display: none; }
+.mi { display: block; width: 100%; text-align: left; padding: 7px 12px; border-radius: 6px; font-size: 14px; color: var(--text); }
+.mi:hover { background: var(--fill); }
+.mi-head { font-size: 17px; font-weight: 700; }
+.sw-row { display: flex; gap: 6px; padding: 2px; }
+.sw { width: 22px; height: 22px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, 0.12); }
+.sw:hover { transform: scale(1.12); }
+.sw-none { background: linear-gradient(135deg, transparent 45%, #D93025 45%, #D93025 55%, transparent 55%), var(--card); }
 .row.sub .row-text { font-size: 15px; color: var(--text2); }
 .row.head .row-text { font-size: 20px; font-weight: 700; letter-spacing: -0.2px; }
 .row.done .row-text { color: var(--text2); }
@@ -262,7 +314,9 @@ kbd {
   .mobile-only, .tabbar { display: none; }
   .desktop-only { display: block; }
   .keys.desktop-only { display: grid; }
-  .shell { display: grid; grid-template-columns: minmax(440px, 560px) minmax(0, 1fr); height: 100vh; }
+  .shell { display: grid; grid-template-columns: minmax(460px, 600px) minmax(0, 1fr); height: 100vh; }
+  .docbar.desktop-only { display: flex; }
+  .row-tools { display: none; }
   .page, .page.active { display: block; height: 100vh; overflow-y: auto; padding-bottom: 40px; }
   #page-record { background: var(--card); border-right: 0.5px solid var(--sep); }
   .nav { padding: 12px 28px 8px; min-height: 48px; }
@@ -307,10 +361,34 @@ kbd {
 
 <div class="shell">
 <section class="page active" id="page-record">
+  <div class="topstack">
   <header class="nav">
     <div class="sync syncing" id="sync" onclick="resetAuth()" title="點一下可以重設連線密碼"><span class="sync-dot"></span><span id="sync-text">連線中</span></div>
     <button class="nav-btn dim" id="save-btn" onclick="submitEntry()" title="儲存（Ctrl+S）">儲存</button>
   </header>
+  <div class="docbar desktop-only idle" id="docbar" role="toolbar" aria-label="格式工具列">
+    <button class="db-btn db-style" data-menu="style" title="樣式"><span id="db-style-label">一般文字</span><span id="db-ico-chev"></span></button>
+    <span class="db-sep"></span>
+    <button class="db-btn" data-cmd="bold" title="粗體（Ctrl+B）"><b style="font-size:15px">B</b></button>
+    <button class="db-btn" data-cmd="italic" title="斜體（Ctrl+I）"><i style="font-size:15px;font-family:Georgia,serif">I</i></button>
+    <button class="db-btn" data-cmd="underline" title="底線（Ctrl+U）"><u style="font-size:15px">U</u></button>
+    <button class="db-btn" data-menu="color" title="文字顏色"><span class="db-a">A<span class="db-bar" id="db-color-bar"></span></span></button>
+    <button class="db-btn" data-menu="hl" title="螢光筆" id="db-ico-hl"></button>
+    <span class="db-sep"></span>
+    <button class="db-btn" data-type="todo" title="核取方塊（待辦）　Alt+1" id="db-ico-todo"></button>
+    <button class="db-btn" data-type="remind" title="提醒　Alt+2" id="db-ico-remind"></button>
+    <button class="db-btn" data-type="sop" title="SOP　Alt+3" id="db-ico-sop"></button>
+    <button class="db-btn" data-type="log" title="項目符號（筆記）　Alt+4" id="db-ico-log"></button>
+    <button class="db-btn" data-act="num" title="編號清單" id="db-ico-num"></button>
+    <span class="db-sep"></span>
+    <button class="db-btn" data-act="outdent" title="減少縮排（Shift+Tab）" id="db-ico-outdent"></button>
+    <button class="db-btn" data-act="indent" title="增加縮排（Tab）" id="db-ico-indent"></button>
+    <span class="db-sep"></span>
+    <span class="db-btn" data-act="date" title="日期" id="db-ico-date"><input type="date" id="db-date" aria-label="設定日期" tabindex="-1"></span>
+    <button class="db-btn" data-cmd="removeFormat" title="清除格式" id="db-ico-clear"></button>
+    <div class="db-menu" id="db-menu" hidden></div>
+  </div>
+  </div>
   <div class="wrap">
     <div class="rec-date">
       <span id="rec-date"></span><span class="m-sep">·</span>
@@ -330,6 +408,7 @@ kbd {
       <div><kbd>Alt</kbd><kbd>↑</kbd><kbd>↓</kbd> 移動這行</div>
       <div><kbd>Ctrl</kbd><kbd>S</kbd> 儲存</div>
       <div><kbd>Ctrl</kbd><kbd>K</kbd> 搜尋紀錄</div>
+      <div><kbd>Ctrl</kbd><kbd>B</kbd> <kbd>I</kbd> <kbd>U</kbd> 粗體／斜體／底線</div>
     </div>
     <p class="tip desktop-only">寫到「12/5」「下週五」「12月中」這類日期會自動帶入，不用另外選。</p>
   </div>
@@ -435,6 +514,11 @@ kbd {
     chev: '<path d="M6 9l6 6l6 -6"/>',
     circle: '<circle cx="12" cy="12" r="9"/>',
     dot: '<circle cx="12" cy="12" r="3" fill="currentColor"/>',
+    checklist: '<path d="M3.5 5.5l1.5 1.5l2.5 -2.5M3.5 11.5l1.5 1.5l2.5 -2.5M3.5 17.5l1.5 1.5l2.5 -2.5M11 6h9M11 12h9M11 18h9"/>',
+    bullets: '<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1" fill="currentColor"/><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="5" cy="18" r="1" fill="currentColor"/>',
+    numbers: '<path d="M11 6h9M11 12h9M12 18h8M4 16a2 2 0 1 1 4 0c0 .591 -.5 1 -1 1.5l-3 2.5h4M6 10v-6l-2 2"/>',
+    marker: '<path d="M3 19h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M12.5 5.5l4 4"/><path d="M14 21h7"/>',
+    clearfmt: '<path d="M17 15l4 4m0 -4l-4 4M7 6v-1h11v1M7 19h4M13 5l-4 14"/>',
   };
   const svg = (n, s = 20, w = 2) =>
     `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
@@ -625,8 +709,87 @@ kbd {
   }
 
   // ── 記錄編輯器 ──
+  // 文字顏色與螢光筆（代號同時用在存檔格式，也對應 Notion 的顏色名稱）
+  const TEXT_COLORS = { red: '#D93025', orange: '#E8710A', green: '#188038', blue: '#1A73E8', purple: '#8430CE', gray: '#80868B' };
+  const HL_COLORS = { yellow: '#FFF176', green: '#C8F7C5', blue: '#CDE7FF', pink: '#FFD6E8', orange: '#FFE0B2' };
+  const COLOR_NAMES = { red: '紅', orange: '橘', green: '綠', blue: '藍', purple: '紫', gray: '灰', yellow: '黃', pink: '粉紅' };
+  const normColor = c => { const d = document.createElement('i'); d.style.color = c; return d.style.color.replace(/\s+/g, ''); };
+  const TEXT_RGB = Object.fromEntries(Object.entries(TEXT_COLORS).map(([k, v]) => [normColor(v), k]));
+  const HL_RGB = Object.fromEntries(Object.entries(HL_COLORS).map(([k, v]) => [normColor(v), k]));
+
+  // 把可編輯區塊（或解析後的存檔內容）轉成只含白名單格式的 HTML：b、i、u、文字顏色、螢光筆
+  function canon(root) {
+    const pick = (el, prefix, table, rgbTable, styleVal) => {
+      const c = [...(el.classList || [])].find(x => x.startsWith(prefix));
+      if (c && table[c.slice(prefix.length)]) return c.slice(prefix.length);
+      if (styleVal && table[styleVal]) return styleVal;
+      if (styleVal && rgbTable[styleVal.replace(/\s+/g, '')]) return rgbTable[styleVal.replace(/\s+/g, '')];
+      return '';
+    };
+    const walk = node => {
+      if (node.nodeType === 3) return esc(node.nodeValue.replace(/\n/g, ' '));
+      if (node.nodeType !== 1) return '';
+      const el = node, tag = el.tagName;
+      if (tag === 'BR' || tag === 'SCRIPT' || tag === 'STYLE') return '';
+      let inner = '';
+      el.childNodes.forEach(c => { inner += walk(c); });
+      if (!inner) return '';
+      const st = el.style || {};
+      const deco = (st.textDecoration || '') + ' ' + (st.textDecorationLine || '');
+      const b = tag === 'B' || tag === 'STRONG' || st.fontWeight === 'bold' || +st.fontWeight >= 600;
+      const it = tag === 'I' || tag === 'EM' || st.fontStyle === 'italic';
+      const u = tag === 'U' || deco.includes('underline');
+      let tc = pick(el, 'tc-', TEXT_COLORS, TEXT_RGB, st.color || '');
+      if (!tc && tag === 'FONT' && el.getAttribute('color')) tc = TEXT_RGB[normColor(el.getAttribute('color'))] || '';
+      let hl = pick(el, 'hl-', HL_COLORS, HL_RGB, st.backgroundColor || st.background || '');
+      if (!hl && tag === 'MARK') hl = 'yellow';
+      if (b) inner = `<b>${inner}</b>`;
+      if (it) inner = `<i>${inner}</i>`;
+      if (u) inner = `<u>${inner}</u>`;
+      if (hl) inner = `<span class="hl-${hl}">${inner}</span>`;
+      if (tc) inner = `<span class="tc-${tc}">${inner}</span>`;
+      return inner;
+    };
+    let out = '';
+    root.childNodes.forEach(c => { out += walk(c); });
+    return out.replace(/<\/b><b>|<\/i><i>|<\/u><u>/g, '');
+  }
+
+  // 白名單 HTML → 存檔格式（同樣是 HTML 子集，顏色用代號，給每晚排程讀）
+  function toMarkup(html) {
+    const d = document.createElement('div');
+    d.innerHTML = html;
+    const walk = node => {
+      if (node.nodeType === 3) return esc(node.nodeValue).replace(/&quot;/g, '"');
+      if (node.nodeType !== 1) return '';
+      let inner = '';
+      node.childNodes.forEach(c => { inner += walk(c); });
+      if (!inner) return '';
+      const t = node.tagName, c = node.className || '';
+      let m;
+      if (t === 'B' || t === 'I' || t === 'U') return `<${t.toLowerCase()}>${inner}</${t.toLowerCase()}>`;
+      if ((m = c.match(/tc-([a-z]+)/))) return `<span style="color:${m[1]}">${inner}</span>`;
+      if ((m = c.match(/hl-([a-z]+)/))) return `<mark style="background:${m[1]}">${inner}</mark>`;
+      return inner;
+    };
+    let out = '';
+    d.childNodes.forEach(c => { out += walk(c); });
+    return out.trim();
+  }
+
+  // 存檔格式 → 安全的顯示 HTML（舊的純文字紀錄照原樣跳脫）
+  function richToHtml(s) {
+    s = String(s || '');
+    if (!/<\/?(b|i|u|span|mark)\b|&(amp|lt|gt);/.test(s)) return esc(s).replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>');
+    const t = document.createElement('template');
+    t.innerHTML = s;
+    return canon(t.content);
+  }
+
   function newRow(o = {}) {
-    return Object.assign({ type: 'todo', text: '', sub: 0, done: false, due: '', manualDue: false, auto: true }, o);
+    const r = Object.assign({ type: 'todo', text: '', html: null, sub: 0, num: false, done: false, due: '', manualDue: false, auto: true }, o);
+    if (r.html == null) r.html = esc(r.text);
+    return r;
   }
   function hasDate(r) { return !r.sub && (r.type === 'todo' || r.type === 'remind'); }
   function rowDue(r) { return hasDate(r) ? (r.manualDue ? r.due : parseDue(r.text)) : ''; }
@@ -640,7 +803,7 @@ kbd {
 
   function applyAuto(i) {
     const r = rows[i];
-    if (!r || !r.auto || r.sub || r.type === 'head' || r.done || !r.text.trim()) return false;
+    if (!r || !r.auto || r.sub || r.num || r.type === 'head' || r.done || !r.text.trim()) return false;
     const sec = sectionFor(i);
     const t = sec.type || guessType(r.text, parseDue(r.text));
     if (t === r.type) return false;
@@ -655,8 +818,24 @@ kbd {
     return '<span class="ico-dot"></span>';
   }
 
+  function rowNumbers() {
+    const nums = [];
+    let c0 = 0, c1 = 0;
+    rows.forEach((r, i) => {
+      if (r.sub) { c1 = r.num ? c1 + 1 : 0; nums[i] = c1; }
+      else { c0 = r.num ? c0 + 1 : 0; c1 = 0; nums[i] = c0; }
+    });
+    return nums;
+  }
+  function rowIcon(r, n) {
+    if (r.num) return `<span class="ico-num">${n}.</span>`;
+    if (r.sub) return '<span class="ico-sub"></span>';
+    return typeIcon(r.type, r.done);
+  }
+  function rowPh(r) { return r.sub ? '細節' : r.type === 'head' ? '小標題' : r.num ? '項目' : TYPES[r.type].ph; }
+
   function metaHtml(r, i) {
-    if (r.sub) return '';
+    if (r.sub || r.num) return '';
     const sep = '<span class="m-sep">·</span>';
     if (r.type === 'head') {
       if (!r.text.trim()) return '';
@@ -675,56 +854,84 @@ kbd {
     return bits.join(sep);
   }
 
-  function rowHtml(r, i) {
+  function rowHtml(r, i, n) {
     const next = rows[i + 1];
     const end = !next || !next.sub;
     const isHead = r.type === 'head' && !r.sub;
-    const cls = ['row', r.sub ? 'sub' : '', isHead ? 'head' : '', r.done ? 'done' : '', end ? 'end' : ''].filter(Boolean).join(' ');
-    const ph = r.sub ? '細節' : isHead ? '小標題' : TYPES[r.type].ph;
-    const ico = r.sub ? '<span class="ico-sub"></span>' : typeIcon(r.type, r.done);
+    const cls = ['row', r.sub ? 'sub' : '', isHead ? 'head' : '', r.done ? 'done' : '', r.num ? 'num' : '', end ? 'end' : ''].filter(Boolean).join(' ');
+    const label = r.type === 'todo' ? '完成' : TYPES[r.type] ? TYPES[r.type].label : '小標';
     return `<div class="${cls}" data-i="${i}">
-      <button type="button" class="row-ico" onclick="tapIcon(${i})" aria-label="${r.type === 'todo' ? '完成' : TYPES[r.type] ? TYPES[r.type].label : '小標'}">${ico}</button>
+      <button type="button" class="row-ico" tabindex="-1" onclick="tapIcon(${i})" aria-label="${label}">${rowIcon(r, n)}</button>
       <div class="row-body">
-        <textarea class="row-text" rows="1" data-i="${i}" placeholder="${ph}" enterkeyhint="next">${esc(r.text)}</textarea>
+        <div class="row-text" contenteditable="true" data-i="${i}" data-ph="${rowPh(r)}" enterkeyhint="next" spellcheck="false">${r.html}</div>
         <div class="row-meta" id="meta-${i}">${metaHtml(r, i)}</div>
       </div>
     </div>`;
   }
 
-  function singleLine(ta) { return ta.clientHeight < parseFloat(getComputedStyle(ta).lineHeight) * 1.6; }
+  // ── 游標工具（可編輯區塊沒有 selectionStart，用文字位置換算） ──
+  function caretOf(el, which = 'start') {
+    const sel = getSelection();
+    if (!el || !sel.rangeCount) return 0;
+    const r = sel.getRangeAt(0);
+    const node = which === 'start' ? r.startContainer : r.endContainer;
+    if (!el.contains(node)) return 0;
+    const pre = document.createRange();
+    pre.selectNodeContents(el);
+    pre.setEnd(node, which === 'start' ? r.startOffset : r.endOffset);
+    return pre.toString().length;
+  }
+  function setCaret(el, pos) {
+    const range = document.createRange();
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    let rest = pos, placed = false;
+    while (walker.nextNode()) {
+      const t = walker.currentNode;
+      if (rest <= t.length) { range.setStart(t, rest); placed = true; break; }
+      rest -= t.length;
+    }
+    if (placed) range.collapse(true);
+    else { range.selectNodeContents(el); range.collapse(false); }
+    const sel = getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+  }
+  function singleLine(el) { return el.clientHeight < parseFloat(getComputedStyle(el).lineHeight) * 1.6; }
   function autoSize(ta) { ta.style.height = 'auto'; ta.style.height = ta.scrollHeight + 'px'; }
-  function rowTa(i) { return $('rows').querySelector(`.row-text[data-i="${i}"]`); }
+  function rowEl(i) { return $('rows').querySelector(`.row-text[data-i="${i}"]`); }
+  function htmlToText(h) { const d = document.createElement('div'); d.innerHTML = h; return d.textContent; }
 
+  let editIdx = -1;
   function renderRows(focusIdx = -1, caret = null) {
     const box = $('rows');
-    box.innerHTML = rows.map(rowHtml).join('');
-    box.querySelectorAll('.row-text').forEach(autoSize);
+    const nums = rowNumbers();
+    box.innerHTML = rows.map((r, i) => rowHtml(r, i, nums[i])).join('');
     if (focusIdx >= 0 && focusIdx < rows.length) focusRow(focusIdx, caret);
     else { cur = -1; tools.remove(); }
     updateSaveBtn();
     saveDraft();
+    if (isDesktop()) syncDocbar();
   }
 
   function refreshRow(i) {
     const el = $('rows').querySelector(`.row[data-i="${i}"]`);
     if (!el) return;
     const r = rows[i];
-    el.querySelector('.row-ico').innerHTML = r.sub ? '<span class="ico-sub"></span>' : typeIcon(r.type, r.done);
+    el.querySelector('.row-ico').innerHTML = rowIcon(r, rowNumbers()[i]);
     el.querySelector('.row-meta').innerHTML = metaHtml(r, i);
-    el.querySelector('.row-text').placeholder = r.sub ? '細節' : r.type === 'head' ? '小標題' : TYPES[r.type].ph;
+    el.querySelector('.row-text').dataset.ph = rowPh(r);
   }
 
   function focusRow(i, caret = null) {
-    const ta = rowTa(i);
-    if (!ta) return;
-    ta.focus();
-    const pos = caret == null ? ta.value.length : Math.min(caret, ta.value.length);
-    try { ta.setSelectionRange(pos, pos); } catch (e) {}
-    cur = i;
+    const el = rowEl(i);
+    if (!el) return;
+    el.focus();
+    setCaret(el, caret == null ? el.textContent.length : caret);
+    cur = editIdx = i;
     placeTools();
   }
 
-  // 每行底下的工具列
+  // 手機版：每行底下的工具列
   const tools = document.createElement('div');
   tools.className = 'row-tools';
   tools.innerHTML = `
@@ -743,10 +950,25 @@ kbd {
     if (!el) { tools.remove(); return; }
     if (el.nextSibling !== tools) el.after(tools);
     const r = rows[cur];
-    tools.querySelectorAll('[data-type]').forEach(b => b.classList.toggle('on', !r.sub && b.dataset.type === r.type));
+    tools.querySelectorAll('[data-type]').forEach(b => b.classList.toggle('on', !r.sub && !r.num && b.dataset.type === r.type));
     const dateBtn = tools.querySelector('[data-act="date"]');
     dateBtn.classList.toggle('on', !!rowDue(r));
     tools.querySelector('#row-date').value = rowDue(r) || '';
+  }
+
+  function setRowType(i, type, caret) {
+    const r = rows[i];
+    r.type = type; r.sub = 0; r.num = false; r.done = false; r.auto = false;
+    renderRows(i, caret);
+  }
+  function setRowDue(i, value) {
+    const r = rows[i];
+    if (!r) return;
+    if (r.type !== 'todo' && r.type !== 'remind') { r.type = 'todo'; r.auto = false; }
+    r.sub = 0; r.num = false;
+    r.due = value || '';
+    r.manualDue = true;
+    renderRows(i);
   }
 
   tools.addEventListener('pointerdown', e => {
@@ -756,18 +978,13 @@ kbd {
   tools.addEventListener('click', e => {
     const b = e.target.closest('[data-type], [data-act]');
     if (!b || cur < 0 || b.dataset.act === 'date') { toolsBusy = false; return; }
-    const i = cur, r = rows[i];
-    const ta = rowTa(i);
-    const caret = ta ? ta.selectionStart : null;
+    const i = cur;
+    const caret = caretOf(rowEl(i));
     toolsBusy = false;
-    if (b.dataset.type) {
-      r.type = b.dataset.type; r.sub = 0; r.done = false; r.auto = false;
-      renderRows(i, caret);
-    } else if (b.dataset.act === 'indent') {
-      indentRow(i, 1, caret);
-    } else if (b.dataset.act === 'outdent') {
-      indentRow(i, -1, caret);
-    } else if (b.dataset.act === 'delete') {
+    if (b.dataset.type) setRowType(i, b.dataset.type, caret);
+    else if (b.dataset.act === 'indent') indentRow(i, 1, caret);
+    else if (b.dataset.act === 'outdent') indentRow(i, -1, caret);
+    else if (b.dataset.act === 'delete') {
       rows.splice(i, 1);
       if (!rows.length) rows = [newRow()];
       renderRows(Math.min(i, rows.length - 1));
@@ -779,13 +996,8 @@ kbd {
   });
   tools.addEventListener('change', e => {
     if (e.target.id !== 'row-date' || cur < 0) return;
-    const i = cur, r = rows[i];
-    if (r.type !== 'todo' && r.type !== 'remind') { r.type = 'todo'; r.auto = false; }
-    r.sub = 0;
-    r.due = e.target.value || '';
-    r.manualDue = true;
     toolsBusy = false;
-    renderRows(i);
+    setRowDue(cur, e.target.value);
   });
 
   function indentRow(i, dir, caret) {
@@ -830,7 +1042,7 @@ kbd {
 
   function tapIcon(i) {
     const r = rows[i];
-    if (!r.sub && r.type === 'todo' && r.text.trim()) {
+    if (!r.sub && !r.num && r.type === 'todo' && r.text.trim()) {
       r.done = !r.done;
       r.auto = false;
       renderRows(-1);
@@ -839,32 +1051,46 @@ kbd {
     focusRow(i);
   }
 
-  function splitAt(i, pos) {
-    const r = rows[i];
+  // Enter：在游標處拆成兩行，游標後面的文字（含格式）帶到新的一行
+  function splitAt(i) {
+    const el = rowEl(i), r = rows[i];
     if (!r.text.trim()) {
+      if (r.num) { r.num = false; renderRows(i, 0); return; }
       if (r.sub) { r.sub = 0; renderRows(i, 0); return; }
-      if (r.type !== 'head') { rowTa(i).blur(); return; }
+      if (r.type !== 'head') { el.blur(); return; }
     }
     applyAuto(i);
-    const after = r.text.slice(pos);
-    r.text = r.text.slice(0, pos);
+    let afterHtml = '';
+    const sel = getSelection();
+    if (sel.rangeCount && el.contains(sel.anchorNode)) {
+      const rng = sel.getRangeAt(0);
+      rng.deleteContents();
+      const tail = document.createRange();
+      tail.setStart(rng.startContainer, rng.startOffset);
+      tail.setEnd(el, el.childNodes.length);
+      const box = document.createElement('div');
+      box.appendChild(tail.extractContents());
+      afterHtml = canon(box);
+    }
+    r.html = canon(el);
+    r.text = el.textContent;
+    const after = { html: afterHtml, text: htmlToText(afterHtml) };
     const nr = r.sub
-      ? newRow({ type: 'log', sub: 1, text: after })
+      ? newRow({ type: 'log', sub: 1, num: r.num, ...after })
       : r.type === 'head'
-        ? newRow({ text: after })
-        : newRow({ type: r.type, auto: r.auto, text: after });
+        ? newRow(after)
+        : newRow({ type: r.type, auto: r.auto, num: r.num, ...after });
     rows.splice(i + 1, 0, nr);
     renderRows(i + 1, 0);
   }
 
-  // 貼上多行文字：拆成多行，去掉常見的條列符號
-  function pasteLines(i, value) {
-    const lines = value.replace(/\r/g, '').split('\n');
+  // 貼上多行文字：第一行貼在游標處，其餘拆成新的行，去掉常見的條列符號
+  const PASTE_MARK_RE = /^\s*([-*•·▢✔]|\d{1,2}[.)、])\s*/;
+  function addPastedRows(i, lines) {
     const r = rows[i];
-    r.text = lines[0].replace(/^\s*([-*•·]|\d{1,2}[.)、])\s+/, '');
-    const extra = lines.slice(1).filter(l => l.trim()).map(l => {
+    const extra = lines.map(l => {
       const indent = /^\s+\S/.test(l);
-      let t = l.trim().replace(/^([-*•·▢✔]|\d{1,2}[.)、])\s*/, '');
+      let t = l.trim().replace(PASTE_MARK_RE, '');
       const check = t.match(/^\[( |x|X)\]\s*/);
       if (check) t = t.slice(check[0].length);
       if (indent && !r.sub && r.type !== 'head') return newRow({ type: 'log', sub: 1, text: t });
@@ -874,82 +1100,190 @@ kbd {
     extra.forEach((_, k) => applyAuto(i + 1 + k));
     renderRows(i + extra.length);
   }
+  $('rows').addEventListener('paste', e => {
+    const el = e.target.closest('.row-text');
+    if (!el) return;
+    e.preventDefault();
+    const lines = (e.clipboardData || window.clipboardData).getData('text/plain').replace(/\r/g, '').split('\n');
+    const first = lines.length > 1 ? lines[0].replace(PASTE_MARK_RE, '') : lines[0];
+    document.execCommand('insertText', false, first);
+    const rest = lines.slice(1).filter(l => l.trim());
+    if (rest.length) addPastedRows(+el.dataset.i, rest);
+  });
 
   $('rows').addEventListener('input', e => {
-    const ta = e.target.closest('.row-text');
-    if (!ta) return;
-    const i = +ta.dataset.i;
-    if (ta.value.includes('\n')) { pasteLines(i, ta.value); return; }
-    rows[i].text = ta.value;
-    autoSize(ta);
+    const el = e.target.closest('.row-text');
+    if (!el) return;
+    const i = +el.dataset.i;
+    if (!el.textContent) el.innerHTML = '';
+    rows[i].html = canon(el);
+    rows[i].text = el.textContent;
     $('meta-' + i).innerHTML = metaHtml(rows[i], i);
-    if (rows[i].type === 'head') rows.forEach((_, k) => { if (k > i) $('meta-' + k) && ($('meta-' + k).innerHTML = metaHtml(rows[k], k)); });
+    if (rows[i].type === 'head') rows.forEach((_, k) => { if (k > i && $('meta-' + k)) $('meta-' + k).innerHTML = metaHtml(rows[k], k); });
     if (cur === i) placeTools();
     updateSaveBtn();
     saveDraft();
   });
+  $('rows').addEventListener('beforeinput', e => {
+    if (e.inputType !== 'insertParagraph' && e.inputType !== 'insertLineBreak') return;
+    const el = e.target.closest('.row-text');
+    if (!el) return;
+    e.preventDefault();
+    splitAt(+el.dataset.i);
+  });
   $('rows').addEventListener('focusin', e => {
-    const ta = e.target.closest('.row-text');
-    if (!ta) return;
-    cur = +ta.dataset.i;
+    const el = e.target.closest('.row-text');
+    if (!el) return;
+    cur = editIdx = +el.dataset.i;
     placeTools();
+    if (isDesktop()) syncDocbar();
   });
   $('rows').addEventListener('focusout', e => {
-    const ta = e.target.closest('.row-text');
-    if (!ta) return;
-    const i = +ta.dataset.i;
+    const el = e.target.closest('.row-text');
+    if (!el) return;
+    const i = +el.dataset.i;
     if (applyAuto(i)) { refreshRow(i); saveDraft(); }
     setTimeout(() => {
       if (toolsBusy) return;
       const a = document.activeElement;
       if (!a || !a.classList || !a.classList.contains('row-text')) { tools.remove(); cur = -1; }
+      if (isDesktop()) syncDocbar();
     }, 250);
   });
   $('rows').addEventListener('keydown', e => {
-    const ta = e.target.closest('.row-text');
-    if (!ta || e.isComposing || e.keyCode === 229) return;
-    const i = +ta.dataset.i;
+    const el = e.target.closest('.row-text');
+    if (!el || e.isComposing || e.keyCode === 229) return;
+    const i = +el.dataset.i;
     const r0 = rows[i];
+    const start = caretOf(el), end = caretOf(el, 'end'), len = el.textContent.length;
     if (e.altKey && /^Digit[1-5]$/.test(e.code)) {
       e.preventDefault();
-      r0.type = ['todo', 'remind', 'sop', 'log', 'head'][+e.code.slice(5) - 1];
-      r0.sub = 0; r0.done = false; r0.auto = false;
-      renderRows(i, ta.selectionStart);
+      setRowType(i, ['todo', 'remind', 'sop', 'log', 'head'][+e.code.slice(5) - 1], start);
     } else if (e.altKey && e.key === 'Enter') {
       e.preventDefault();
       if (!r0.sub && r0.type !== 'head' && r0.text.trim()) {
-        r0.done = r0.type === 'todo' ? !r0.done : true;
-        r0.type = 'todo'; r0.auto = false;
-        renderRows(i, ta.selectionStart);
+        r0.done = r0.type === 'todo' && !r0.num ? !r0.done : true;
+        r0.type = 'todo'; r0.num = false; r0.auto = false;
+        renderRows(i, start);
       }
     } else if (e.altKey && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) {
       e.preventDefault();
-      moveRow(i, e.key === 'ArrowUp' ? -1 : 1, ta.selectionStart);
-    } else if (e.key === 'ArrowUp' && !e.shiftKey && ta.selectionStart === ta.selectionEnd && (ta.selectionStart === 0 || singleLine(ta))) {
+      moveRow(i, e.key === 'ArrowUp' ? -1 : 1, start);
+    } else if (e.key === 'ArrowUp' && !e.shiftKey && start === end && (start === 0 || singleLine(el))) {
       e.preventDefault();
-      if (i > 0) focusRow(i - 1, ta.selectionStart); else $('title-input').focus();
-    } else if (e.key === 'ArrowDown' && !e.shiftKey && ta.selectionStart === ta.selectionEnd && (ta.selectionStart === ta.value.length || singleLine(ta)) && i < rows.length - 1) {
+      if (i > 0) focusRow(i - 1, start); else $('title-input').focus();
+    } else if (e.key === 'ArrowDown' && !e.shiftKey && start === end && (start === len || singleLine(el)) && i < rows.length - 1) {
       e.preventDefault();
-      focusRow(i + 1, ta.selectionStart);
-    } else if (e.key === 'Enter' && !e.shiftKey && !e.ctrlKey && !e.metaKey) {
+      focusRow(i + 1, start);
+    } else if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
       e.preventDefault();
-      splitAt(i, ta.selectionStart);
-    } else if (e.key === 'Backspace' && ta.selectionStart === 0 && ta.selectionEnd === 0) {
+      splitAt(i);
+    } else if (e.key === 'Backspace' && start === 0 && end === 0) {
       const r = rows[i];
-      if (r.sub) { e.preventDefault(); r.sub = 0; renderRows(i, 0); }
-      else if (!ta.value && rows.length > 1) { e.preventDefault(); rows.splice(i, 1); const p = Math.max(0, i - 1); renderRows(p); }
-      else if (i > 0 && ta.value) {
+      if (r.num) { e.preventDefault(); r.num = false; renderRows(i, 0); }
+      else if (r.sub) { e.preventDefault(); r.sub = 0; renderRows(i, 0); }
+      else if (!len && rows.length > 1) { e.preventDefault(); rows.splice(i, 1); renderRows(Math.max(0, i - 1)); }
+      else if (i > 0 && len) {
         e.preventDefault();
-        const p = i - 1, len = rows[p].text.length;
-        rows[p].text += ta.value;
+        const p = i - 1, plen = rows[p].text.length;
+        rows[p].html = (rows[p].html + r.html).replace(/<\/b><b>|<\/i><i>|<\/u><u>/g, '');
+        rows[p].text += r.text;
         rows.splice(i, 1);
-        renderRows(p, len);
+        renderRows(p, plen);
       }
     } else if (e.key === 'Tab') {
       e.preventDefault();
-      indentRow(i, e.shiftKey ? -1 : 1, ta.selectionStart);
+      indentRow(i, e.shiftKey ? -1 : 1, start);
     }
   });
+
+  // ── 電腦版：Google 文件風格的工具列 ──
+  function syncDocbar() {
+    const bar = $('docbar');
+    if (!bar) return;
+    const a = document.activeElement;
+    const inRow = !!(a && a.classList && a.classList.contains('row-text'));
+    const r = rows[editIdx];
+    bar.classList.toggle('idle', !inRow);
+    ['bold', 'italic', 'underline'].forEach(c => {
+      let on = false;
+      try { on = inRow && document.queryCommandState(c); } catch (e) {}
+      bar.querySelector(`[data-cmd="${c}"]`).classList.toggle('on', on);
+    });
+    bar.querySelectorAll('[data-type]').forEach(b => b.classList.toggle('on', !!(inRow && r && !r.sub && !r.num && r.type === b.dataset.type)));
+    bar.querySelector('[data-act="num"]').classList.toggle('on', !!(inRow && r && r.num));
+    $('db-style-label').textContent = r && r.type === 'head' && !r.sub ? '小標' : '一般文字';
+    let color = '';
+    try { color = inRow ? document.queryCommandValue('foreColor') : ''; } catch (e) {}
+    $('db-color-bar').style.background = color || 'currentColor';
+  }
+
+  function closeMenu() { const m = $('db-menu'); if (m) m.hidden = true; }
+  function toggleMenu(kind, btn) {
+    const m = $('db-menu');
+    if (!m.hidden && m.dataset.kind === kind) { closeMenu(); return; }
+    m.dataset.kind = kind;
+    if (kind === 'style') {
+      m.innerHTML = '<button class="mi" data-style="normal">一般文字</button><button class="mi mi-head" data-style="head">小標</button>';
+    } else if (kind === 'color') {
+      m.innerHTML = '<div class="sw-row">' + ['', ...Object.keys(TEXT_COLORS)].map(k =>
+        `<button class="sw${k ? '' : ' sw-none'}" data-color="${k}" title="${k ? COLOR_NAMES[k] : '預設顏色'}"${k ? ` style="background:${TEXT_COLORS[k]}"` : ''}></button>`).join('') + '</div>';
+    } else {
+      m.innerHTML = '<div class="sw-row">' + ['', ...Object.keys(HL_COLORS)].map(k =>
+        `<button class="sw${k ? '' : ' sw-none'}" data-hl="${k}" title="${k ? COLOR_NAMES[k] : '無'}"${k ? ` style="background:${HL_COLORS[k]}"` : ''}></button>`).join('') + '</div>';
+    }
+    m.hidden = false;
+    m.style.left = (btn.offsetLeft) + 'px';
+  }
+  function applyColor(cmd, value) {
+    try {
+      document.execCommand('styleWithCSS', false, true);
+      document.execCommand(cmd, false, value);
+      document.execCommand('styleWithCSS', false, false);
+    } catch (e) {}
+    closeMenu();
+    syncDocbar();
+  }
+
+  (function initDocbar() {
+    const bar = $('docbar');
+    if (!bar) return;
+    bar.addEventListener('mousedown', e => { if (!e.target.matches('input')) e.preventDefault(); });
+    bar.addEventListener('click', e => {
+      const b = e.target.closest('[data-cmd], [data-type], [data-act], [data-menu], [data-color], [data-hl], [data-style]');
+      if (!b) return;
+      if (b.dataset.menu) { toggleMenu(b.dataset.menu, b); return; }
+      if (b.dataset.cmd) { document.execCommand(b.dataset.cmd, false, null); closeMenu(); syncDocbar(); return; }
+      if (b.dataset.color !== undefined) { applyColor('foreColor', b.dataset.color ? TEXT_COLORS[b.dataset.color] : getComputedStyle(document.body).color); return; }
+      if (b.dataset.hl !== undefined) { applyColor('hiliteColor', b.dataset.hl ? HL_COLORS[b.dataset.hl] : 'transparent'); return; }
+      const i = editIdx;
+      if (i < 0 || !rows[i]) return;
+      const r = rows[i];
+      const caret = caretOf(rowEl(i));
+      closeMenu();
+      if (b.dataset.style) {
+        if (b.dataset.style === 'head') setRowType(i, 'head', caret);
+        else { if (r.type === 'head') r.type = 'log'; r.auto = false; renderRows(i, caret); }
+      } else if (b.dataset.type) {
+        setRowType(i, b.dataset.type, caret);
+      } else if (b.dataset.act === 'num') {
+        r.num = !r.num;
+        if (r.num) { r.done = false; r.auto = false; if (!r.sub && r.type !== 'head') r.type = 'log'; if (r.type === 'head') r.type = 'log'; }
+        renderRows(i, caret);
+      } else if (b.dataset.act === 'indent') {
+        indentRow(i, 1, caret);
+      } else if (b.dataset.act === 'outdent') {
+        indentRow(i, -1, caret);
+      } else if (b.dataset.act === 'date') {
+        const inp = $('db-date');
+        inp.value = rowDue(r) || '';
+        try { inp.showPicker(); } catch (err) {}
+      }
+    });
+    $('db-date').addEventListener('change', e => setRowDue(editIdx, e.target.value));
+    document.addEventListener('mousedown', e => { if (!e.target.closest('#docbar')) closeMenu(); });
+    document.addEventListener('selectionchange', () => { if (isDesktop()) syncDocbar(); });
+  })();
 
   $('title-input').addEventListener('input', e => { autoSize(e.target); updateSaveBtn(); saveDraft(); });
   $('title-input').addEventListener('keydown', e => {
@@ -957,12 +1291,12 @@ kbd {
     if (e.key === 'ArrowDown' && $('title-input').selectionStart === $('title-input').value.length) { e.preventDefault(); focusRow(0, 0); }
   });
 
-  const isDesktop = () => window.matchMedia('(min-width: 900px)').matches;
+  function isDesktop() { return window.matchMedia('(min-width: 900px)').matches; }
   document.addEventListener('keydown', e => {
     const mod = e.ctrlKey || e.metaKey;
     if (mod && (e.key === 's' || e.key === 'S' || e.key === 'Enter')) { e.preventDefault(); submitEntry(); return; }
-    if (e.key === 'Escape' && $('export-overlay').style.display !== 'none') { closeExportModal(); return; }
-    if ((mod && (e.key === 'k' || e.key === 'K')) || (e.key === '/' && !mod && !e.target.closest('input, textarea, select'))) {
+    if (e.key === 'Escape') { closeMenu(); if ($('export-overlay').style.display !== 'none') closeExportModal(); return; }
+    if ((mod && (e.key === 'k' || e.key === 'K')) || (e.key === '/' && !mod && !e.target.closest('input, textarea, select, [contenteditable]'))) {
       e.preventDefault();
       if (!isDesktop()) switchTab('log');
       $('search-input').focus();
@@ -975,7 +1309,7 @@ kbd {
     const last = rows[rows.length - 1];
     if (last && !last.text.trim() && !last.sub) { focusRow(rows.length - 1); return; }
     const type = last && !last.sub && last.type !== 'head' ? last.type : 'todo';
-    rows.push(newRow({ type, auto: !last || last.auto }));
+    rows.push(newRow({ type, auto: !last || last.auto, num: !!(last && !last.sub && last.num) }));
     renderRows(rows.length - 1);
   }
 
@@ -1000,38 +1334,52 @@ kbd {
         $('title-input').value = d.title || '';
         if (d.cat) $('default-cat').value = d.cat;
         if (!$('default-cat').value) $('default-cat').value = '總務|';
-        rows = d.rows.map(r => newRow(r));
+        rows = d.rows.map(r => {
+          const row = newRow(r);
+          const t = document.createElement('template');
+          t.innerHTML = row.html;
+          row.html = canon(t.content);
+          return row;
+        });
         return true;
       }
     } catch (e) {}
     return false;
   }
 
-  // ── 儲存：畫面上的行 → items（給程式）＋ markdown 原文（給每晚排程） ──
+  // ── 儲存：畫面上的行 → items（給程式）＋ 整批原文（給每晚排程） ──
+  // 文字格式存成 HTML 子集：<b> <i> <u> <span style="color:red"> <mark style="background:yellow">
   function buildEntry() {
     rows.forEach((_, i) => applyAuto(i));
     const title = $('title-input').value.trim();
-    const md = title ? ['# ' + title] : [];
+    const md = title ? ['# ' + esc(title)] : [];
+    const nums = rowNumbers();
     const items = [];
     let last = null;
     rows.forEach((r, i) => {
-      const text = r.text.trim();
-      if (!text) return;
-      if (r.type === 'head' && !r.sub) { md.push('', '## ' + text); last = null; return; }
-      if (r.sub && last) { last.details.push(text); md.push('  - ' + text); return; }
+      if (!r.text.trim()) return;
+      const mk = toMarkup(r.html);
+      if (r.type === 'head' && !r.sub) { md.push('', '## ' + mk); last = null; return; }
+      if (r.sub && last) {
+        const line = (r.num ? `${nums[i]}. ` : '- ') + mk;
+        last.details.push(line);
+        md.push('  ' + line);
+        return;
+      }
       const sec = sectionFor(i);
-      const type = r.sub ? 'log' : (r.type === 'todo' && r.done ? 'log' : r.type);
+      const type = r.sub || r.num ? 'log' : (r.type === 'todo' && r.done ? 'log' : r.type);
       const due = (type === 'todo' || type === 'remind') ? rowDue(r) : '';
-      last = { main: text + (r.done ? DONE_SUFFIX : ''), details: [], type, domain: sec.domain, project: sec.project, due, section: sec.label || '' };
+      const main = (r.num ? `${nums[i]}. ` : '') + mk + (r.done ? DONE_SUFFIX : '');
+      last = { main, details: [], type, domain: sec.domain, project: sec.project, due, section: sec.label || '' };
       items.push(last);
-      const mark = r.type === 'todo' ? (r.done ? '- [x] ' : '- [ ] ') : r.type === 'remind' ? '- [ ] 提醒：' : r.type === 'sop' ? '- SOP：' : '- ';
-      md.push(mark + text + (due ? `（${due}）` : ''));
+      const mark = r.num ? '' : r.type === 'todo' ? (r.done ? '- [x] ' : '- [ ] ') : r.type === 'remind' ? '- [ ] 提醒：' : r.type === 'sop' ? '- SOP：' : '- ';
+      md.push(mark + main + (due ? `（${due}）` : ''));
     });
     return {
       title,
       task: md.join('\n').trim(),
       items: items.map(it => ({
-        text: [it.main, ...it.details.map(d => '- ' + d)].join('\n'),
+        text: [it.main, ...it.details].join('\n'),
         type: it.type, domain: it.domain, project: it.project, due: it.due, section: it.section,
       })),
     };
@@ -1106,8 +1454,7 @@ kbd {
     if ((m = t.match(/^[-*+•]\s+\[( |x|X)\]\s*(.*)$/))) { prefix = m[1] === ' ' ? '○ ' : '✓ '; t = m[2]; }
     else if ((m = t.match(/^(\d{1,3})[.)、．]\s+(.*)$/))) { prefix = m[1] + '. '; t = m[2]; }
     else if ((m = t.match(/^[-*+•]\s+(.*)$/))) { prefix = '• '; t = m[1]; }
-    const body = esc(t).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>').replace(/`([^`]+)`/g, '$1');
-    return { html: esc(prefix) + body, indent };
+    return { html: esc(prefix) + richToHtml(t), indent };
   }
   function linesHtml(text, cls = '') {
     return String(text || '').split('\n').filter(l => l.trim()).map(l => {
@@ -1355,6 +1702,10 @@ kbd {
     $('search-ico').innerHTML = svg('search', 16, 2);
     $('tab-ico-record').innerHTML = svg('pen', 24, 1.8);
     $('tab-ico-log').innerHTML = svg('list', 24, 1.8);
+    [['db-ico-chev', 'chev', 14], ['db-ico-hl', 'marker', 18], ['db-ico-todo', 'checklist', 18], ['db-ico-remind', 'bell', 17],
+     ['db-ico-sop', 'book', 17], ['db-ico-log', 'bullets', 18], ['db-ico-num', 'numbers', 18], ['db-ico-outdent', 'outdent', 18],
+     ['db-ico-indent', 'indent', 18], ['db-ico-clear', 'clearfmt', 18]].forEach(([id, n, s]) => { $(id).innerHTML = svg(n, s, 1.8); });
+    $('db-ico-date').insertAdjacentHTML('afterbegin', svg('cal', 17, 1.8));
     const restored = restoreDraft();
     syncCatLabel();
     if (!rows.length) rows = [newRow()];
