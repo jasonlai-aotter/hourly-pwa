@@ -165,7 +165,40 @@ select, input[type=date] {
 .log-item:first-of-type { border-top: none; }
 .log-item-icon { flex: 0 0 auto; font-size: 0.85rem; line-height: 1.5; }
 .log-item-body { flex: 1; min-width: 0; }
-.log-item-text { font-size: 0.88rem; line-height: 1.5; white-space: pre-wrap; word-break: break-word; }
+.log-item-text { font-size: 0.88rem; line-height: 1.5; word-break: break-word; }
+.item-section { font-size: 0.7rem; color: var(--ink-light); letter-spacing: 0.06em; margin-bottom: 4px; }
+
+.md .md-p { min-height: 1em; }
+.md .md-gap { height: 0.5em; }
+.md .md-h { font-weight: 500; margin: 6px 0 2px; }
+.md .md-h1 { font-size: 1.05em; }
+.md .md-h2 { font-size: 1em; color: var(--accent); }
+.md .md-h3 { font-size: 0.95em; color: var(--ink-light); }
+.md .md-list { margin: 2px 0 2px 1.3em; padding: 0; }
+.md .md-list .md-list { margin-top: 0; }
+.md li { margin: 1px 0; }
+.md li.md-task { list-style: none; margin-left: -1.2em; }
+.md .md-check { display: inline-block; width: 1.2em; }
+.md li.done > .md-li-text { color: var(--ink-light); text-decoration: line-through; }
+.md .md-quote { border-left: 3px solid var(--line); padding-left: 8px; color: var(--ink-light); }
+.md code { font-family: 'DM Mono', 'SF Mono', Menlo, monospace; font-size: 0.85em; background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
+.md a { color: var(--accent); word-break: break-all; }
+.md strong { font-weight: 500; color: var(--ink); }
+
+.md-toolbar { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+.md-btn {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 8px;
+  min-width: 30px; height: 34px; padding: 0 6px;
+  font-family: inherit; font-size: 0.8rem; color: var(--ink); cursor: pointer;
+  -webkit-appearance: none;
+}
+.md-btn:active { border-color: var(--accent); color: var(--accent); }
+.md-btn.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+.md-btn.right { margin-left: auto; }
+.raw-preview {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 12px 14px; min-height: 150px; font-size: 0.95rem; line-height: 1.6;
+}
 .log-item-meta { font-size: 0.7rem; color: var(--ink-light); margin-top: 2px; }
 .log-item-meta .due { color: var(--accent); }
 .log-empty { text-align: center; color: var(--ink-light); font-size: 0.85rem; padding: 40px 0; font-style: italic; }
@@ -309,8 +342,23 @@ select, input[type=date] {
   <div id="compose">
     <div class="field">
       <label for="raw-input">記下來</label>
-      <textarea id="raw-input" rows="6" placeholder="一行一件事，開會時可以連續寫很多行&#10;&#10;總務會議 12/2&#10;要跟廠商確認尾牙桌椅數量 12/5&#10;明年二月飲水機保養時要問濾芯差異&#10;名片印製流程：&#10;- 先跟印刷廠要排版檔&#10;- 再送品牌中心校稿"></textarea>
-      <div class="hint">一行＝一件事。以「-」「•」「1.」開頭或縮排的行，會併入上一項。<br>第一行像「○○會議」會自動當成這批的標題。</div>
+      <div class="md-toolbar" id="md-toolbar">
+        <button type="button" class="md-btn" onmousedown="event.preventDefault()" onclick="mdLinePrefix('# ')" title="標題">H1</button>
+        <button type="button" class="md-btn" onmousedown="event.preventDefault()" onclick="mdLinePrefix('## ')" title="小節">H2</button>
+        <button type="button" class="md-btn" onmousedown="event.preventDefault()" onclick="mdLinePrefix('- ')" title="條列" style="font-size:1.1rem">•</button>
+        <button type="button" class="md-btn" onmousedown="event.preventDefault()" onclick="mdLinePrefix('- [ ] ')" title="待辦">☐</button>
+        <button type="button" class="md-btn" onmousedown="event.preventDefault()" onclick="mdLinePrefix('1. ')" title="編號">1.</button>
+        <button type="button" class="md-btn" onmousedown="event.preventDefault()" onclick="mdIndent(1)" title="縮排（變成上一項的細節）">→</button>
+        <button type="button" class="md-btn" onmousedown="event.preventDefault()" onclick="mdIndent(-1)" title="減少縮排">←</button>
+        <button type="button" class="md-btn" onmousedown="event.preventDefault()" onclick="mdWrap('**')" title="粗體"><b>B</b></button>
+        <button type="button" class="md-btn right" id="preview-btn" onclick="togglePreview()">預覽</button>
+      </div>
+      <textarea id="raw-input" rows="6" placeholder="# 總務會議 12/2&#10;## 待辦&#10;- [ ] 跟廠商確認尾牙桌椅數量 12/5&#10;- [ ] 明年二月飲水機保養時問濾芯差異&#10;## 名片印製流程&#10;- 先跟印刷廠要排版檔&#10;- 再送品牌中心校稿&#10;## 報告事項&#10;- 今天廠商來換了濾芯"></textarea>
+      <div class="raw-preview md" id="raw-preview" style="display:none"></div>
+      <div class="hint">
+        「# 」這批的標題；「## 待辦／提醒／SOP」或「## 總務／人資／尾牙」→ 底下項目自動套用；「## ○○流程」→ 整段成一項 SOP。<br>
+        每行或每個「- 」條列是一項；縮排的行、或「：」結尾那行底下的條列，併成該項的細節。「- [ ] 」待辦、「- [x] 」已完成。
+      </div>
     </div>
     <div class="field">
       <label for="default-cat">這批的預設分類</label>
@@ -416,7 +464,16 @@ select, input[type=date] {
     '跨領域': [],
   };
   const TITLE_RE = /會議|紀錄|記錄|討論|週會|周會|晨會|月會|會報|面談|訪談|說明會/;
-  const CONT_RE = /^(\s+\S|\s*([-•*·‧]|\d{1,2}[.)、．]|[（(]\d{1,2}[)）]))/;
+  const LIST_RE = /^([-*+•]|\d{1,3}[.)、．])\s+/;
+  const CHECK_RE = /^\[( |x|X)\]\s*/;
+  const HEADING_RE = /^(#{1,6})\s+(.*)$/;
+  const PROC_RE = /流程|SOP|步驟|作法|做法|方法|注意事項/i;
+  const SECTION_TYPES = [
+    ['todo', /^(待辦|待辦事項|todo|to-?do|action items?|行動項目)$/i],
+    ['remind', /^(提醒|提醒事項|追蹤)$/],
+    ['sop', /^(sop|流程)$/i],
+    ['log', /^(流水|紀錄|記錄|筆記|備忘|報告事項|討論事項)$/],
+  ];
 
   let allEntries = [];
   let apiSecret = localStorage.getItem('api-secret') || '';
@@ -438,6 +495,160 @@ select, input[type=date] {
   function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
   function shortDue(due) { return due ? `${+due.slice(5,7)}/${+due.slice(8,10)}` : ''; }
   function catLabel(i) { return i.domain + (i.project ? ' › ' + i.project : ''); }
+
+  // ── Markdown 顯示：先跳脫 HTML，再套用有限語法（不會執行任何使用者寫的 HTML）──
+  function inlineMd(s) {
+    const codes = [];
+    s = esc(s).replace(/`([^`]+)`/g, (_, c) => { codes.push(c); return `\u0000${codes.length - 1}\u0000`; });
+    s = s
+      .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+      .replace(/(^|[\s(（])(https?:\/\/[^\s<）)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/~~([^~]+)~~/g, '<del>$1</del>')
+      .replace(/(^|[^*\w])\*([^*\s][^*]*?)\*(?!\*)/g, '$1<em>$2</em>');
+    return s.replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[+i]}</code>`);
+  }
+
+  function mdToHtml(text) {
+    const lines = String(text == null ? '' : text).replace(/\r/g, '').split('\n');
+    const stack = [];
+    let html = '';
+    const close = to => { while (stack.length && stack[stack.length - 1].indent > to) html += `</${stack.pop().tag}>`; };
+    lines.forEach(line => {
+      if (!line.trim()) { close(-1); html += '<div class="md-gap"></div>'; return; }
+      const ind = indentOf(line);
+      const t = line.trim();
+      const lm = t.match(/^([-*+•]|\d{1,3}[.)、．])\s+(.*)$/);
+      if (lm) {
+        const tag = /\d/.test(lm[1]) ? 'ol' : 'ul';
+        close(ind);
+        const top = stack[stack.length - 1];
+        if (!top || top.indent < ind) { html += `<${tag} class="md-list">`; stack.push({ tag, indent: ind }); }
+        else if (top.tag !== tag) { html += `</${top.tag}><${tag} class="md-list">`; top.tag = tag; }
+        let body = lm[2], cls = '', box = '';
+        const cm = body.match(/^\[( |x|X)\]\s*(.*)$/);
+        if (cm) {
+          const done = cm[1] !== ' ';
+          cls = ` class="md-task${done ? ' done' : ''}"`;
+          box = `<span class="md-check">${done ? '☑' : '☐'}</span>`;
+          body = cm[2];
+        }
+        html += `<li${cls}>${box}<span class="md-li-text">${inlineMd(body)}</span></li>`;
+        return;
+      }
+      close(-1);
+      const h = ind === 0 && t.match(HEADING_RE);
+      if (h) { html += `<div class="md-h md-h${Math.min(h[1].length, 3)}">${inlineMd(h[2])}</div>`; return; }
+      if (t.startsWith('>')) { html += `<div class="md-quote">${inlineMd(t.replace(/^>\s?/, ''))}</div>`; return; }
+      html += `<div class="md-p"${ind ? ` style="padding-left:${Math.min(ind, 12) * 0.5}em"` : ''}>${inlineMd(t)}</div>`;
+    });
+    close(-1);
+    return html;
+  }
+
+  // ── 輸入框的 markdown 輔助 ──
+  function taReplace(ta, start, end, text, selStart, selEnd) {
+    ta.focus();
+    ta.setSelectionRange(start, end);
+    let ok = false;
+    try { ok = document.execCommand('insertText', false, text); } catch (e) {}
+    if (!ok) { ta.setRangeText(text, start, end, 'end'); ta.dispatchEvent(new Event('input')); }
+    ta.setSelectionRange(selStart, selEnd == null ? selStart : selEnd);
+  }
+
+  function selectedLines(ta) {
+    const v = ta.value;
+    const s = v.lastIndexOf('\n', ta.selectionStart - 1) + 1;
+    let endPos = ta.selectionEnd;
+    if (endPos > ta.selectionStart && v[endPos - 1] === '\n') endPos--;
+    let e = v.indexOf('\n', Math.max(endPos, s));
+    if (e < 0) e = v.length;
+    return { s, e, lines: v.slice(s, e).split('\n') };
+  }
+
+  const PREFIX_RE = /^([ \t]*)(#{1,6}\s+|[-*+•]\s+\[[ xX]\]\s*|[-*+•]\s+|\d{1,3}[.)、．]\s+)?/;
+  function linePrefixKind(l) {
+    const p = (l.match(PREFIX_RE)[2] || '').trim();
+    if (!p) return '';
+    if (p.startsWith('#')) return p.replace(/\s.*/, '') + ' ';
+    if (/\[/.test(p)) return '- [ ] ';
+    if (/^\d/.test(p)) return '1. ';
+    return '- ';
+  }
+
+  function mdLinePrefix(prefix) {
+    if ($('raw-preview').style.display !== 'none') togglePreview();
+    const ta = $('raw-input');
+    const { s, e, lines } = selectedLines(ta);
+    const all = lines.every(l => linePrefixKind(l) === prefix);
+    let n = 0;
+    const out = lines.map(l => {
+      const m = l.match(PREFIX_RE);
+      const lead = prefix.startsWith('#') ? '' : m[1];
+      const body = l.slice(m[0].length);
+      if (all) return m[1] + body;
+      if (prefix === '1. ') return `${lead}${++n}. ${body}`;
+      return lead + prefix + body;
+    }).join('\n');
+    taReplace(ta, s, e, out, s + out.length);
+  }
+
+  function mdIndent(dir) {
+    if ($('raw-preview').style.display !== 'none') togglePreview();
+    const ta = $('raw-input');
+    const caret = ta.selectionStart;
+    const multi = ta.value.slice(ta.selectionStart, ta.selectionEnd).includes('\n');
+    const { s, e, lines } = selectedLines(ta);
+    let delta = 0;
+    const out = lines.map((l, i) => {
+      if (dir > 0) { if (i === 0) delta = 2; return '  ' + l; }
+      const r = l.match(/^( {1,2}|\t)/);
+      if (i === 0) delta = r ? -r[0].length : 0;
+      return r ? l.slice(r[0].length) : l;
+    }).join('\n');
+    if (multi) taReplace(ta, s, e, out, s, s + out.length);
+    else taReplace(ta, s, e, out, Math.max(s, caret + delta));
+  }
+
+  function mdWrap(mark) {
+    if ($('raw-preview').style.display !== 'none') togglePreview();
+    const ta = $('raw-input');
+    const a = ta.selectionStart, b = ta.selectionEnd;
+    const sel = ta.value.slice(a, b);
+    if (sel) taReplace(ta, a, b, mark + sel + mark, a + mark.length, b + mark.length);
+    else taReplace(ta, a, b, mark + mark, a + mark.length);
+  }
+
+  function togglePreview() {
+    const ta = $('raw-input'), pv = $('raw-preview'), btn = $('preview-btn');
+    const showing = pv.style.display !== 'none';
+    if (showing) {
+      pv.style.display = 'none'; ta.style.display = ''; btn.classList.remove('on'); btn.textContent = '預覽';
+      ta.focus();
+    } else {
+      pv.innerHTML = ta.value.trim() ? mdToHtml(ta.value) : '<div class="md-p" style="color:var(--ink-light)">還沒有內容</div>';
+      pv.style.display = ''; ta.style.display = 'none'; btn.classList.add('on'); btn.textContent = '編輯';
+    }
+  }
+
+  // 條列中按 Enter：自動接下一個「- 」「- [ ] 」「2. 」；空的條列再按 Enter 就結束條列
+  function continueList(e) {
+    if (!(e.inputType === 'insertLineBreak' || (e.inputType === 'insertText' && e.data == null))) return;
+    const ta = $('raw-input');
+    const pos = ta.selectionStart;
+    const v = ta.value;
+    if (pos !== ta.selectionEnd || v[pos - 1] !== '\n') return;
+    const prevStart = v.lastIndexOf('\n', pos - 2) + 1;
+    const prev = v.slice(prevStart, pos - 1);
+    const m = prev.match(/^(\s*)(?:([-*+•])|(\d{1,3})([.)、．]))\s+(\[[ xX]\]\s*)?/);
+    if (!m) return;
+    if (prev.length === m[0].length) {
+      ta.setRangeText('', prevStart, pos, 'start');
+      return;
+    }
+    const marker = m[2] ? m[2] : `${parseInt(m[3], 10) + 1}${m[4]}`;
+    ta.setRangeText(`${m[1]}${marker} ${m[5] ? '[ ] ' : ''}`, pos, pos, 'end');
+  }
 
   function toast(msg) {
     const t = $('toast');
@@ -593,7 +804,7 @@ select, input[type=date] {
   }
 
   function guessType(t, due) {
-    if (/已(經)?(完成|處理|寄出|送出|交|回覆|更換|提供|通知)|完成了|搞定|弄好了/.test(t)) return 'log';
+    if (/已(經)?(完成|處理|寄出|送出|交|回覆|更換|提供|通知)|完成了|搞定|弄好了|換了|來了/.test(t)) return 'log';
     if (/SOP|流程|步驟|作法|做法|方法|注意事項|重點[:：]|先.{1,30}再/i.test(t)) return 'sop';
     if (/記得|提醒|再問|到時|時要|之前要|前要|別忘/.test(t)) return due ? 'remind' : 'todo';
     if (/要|需|請|確認|追蹤|跟進|問|寄|準備|聯絡|聯繫|提供|安排|處理|回覆|申請|預約|訂|買|約/.test(t)) return 'todo';
@@ -601,33 +812,102 @@ select, input[type=date] {
     return 'log';
   }
 
-  // ── 記錄：步驟 1 → 步驟 2 ──
-  function joinContinuations(lines) {
-    const out = [];
+  // ── 記錄：markdown 原文 → 項目 ──
+  // 規則：# 標題；## 小節（類型／分類名稱會套用到底下項目，流程型小節整段成一項 SOP）；
+  // 頂層每行或每個條列＝一項；縮排行、或「：」結尾那行底下的條列＝該項細節；- [ ] 待辦、- [x] 已完成
+  function indentOf(line) { return line.match(/^[ \t]*/)[0].replace(/\t/g, '  ').length; }
+
+  function dedent(lines) {
+    const min = Math.min(...lines.filter(l => l.trim()).map(indentOf));
+    return lines.map(l => l.replace(/\t/g, '  ').slice(Number.isFinite(min) ? min : 0));
+  }
+
+  function matchSection(text, base) {
+    const sec = { label: text, type: '', domain: base.domain, project: base.project };
+    const plain = text.replace(/[：:]$/, '').trim();
+    const t = SECTION_TYPES.find(([, re]) => re.test(plain));
+    if (t) sec.type = t[0];
+    const dom = Object.keys(PROJECTS).find(d => plain.includes(d));
+    if (dom) { sec.domain = dom; sec.project = ''; }
+    const core = plain.replace(/待辦|提醒|事項|SOP|流程/gi, '').trim();
+    let proj = false;
+    for (const [d, projs] of Object.entries(PROJECTS)) {
+      const p = projs.find(p => plain.includes(p) || (core.length >= 2 && p.includes(core)));
+      if (p) { sec.domain = d; sec.project = p; proj = true; break; }
+    }
+    sec.matched = !!(t || dom || proj);
+    return sec;
+  }
+
+  function parseBatch(raw, base) {
+    const lines = raw.replace(/\r/g, '').split('\n');
+    let title = '';
+    let section = { label: '', type: '', domain: base.domain, project: base.project };
+    const blocks = [];
+    let cur = null;
+    let absorbBullets = false;   // 「：」結尾的行或流程小節：後面的頂層條列都併進來
+    let absorbUntilHeading = false;
+
     lines.forEach(line => {
-      if (CONT_RE.test(line) && out.length) out[out.length - 1] += '\n' + line.trim();
-      else out.push(line.trim());
+      if (!line.trim()) { if (!absorbUntilHeading) absorbBullets = false; return; }
+      const ind = indentOf(line);
+      const t = line.trim();
+      const h = ind === 0 && t.match(HEADING_RE);
+      if (h) {
+        const text = h[2].trim();
+        absorbBullets = absorbUntilHeading = false;
+        if (h[1].length === 1 && !title && !blocks.length) { title = text; cur = null; return; }
+        const sec = matchSection(text, base);
+        if (!sec.matched && PROC_RE.test(text)) {
+          section = { label: '', type: '', domain: base.domain, project: base.project };
+          cur = { first: text, children: [], checked: null, section: { ...section, type: 'sop' } };
+          blocks.push(cur);
+          absorbBullets = absorbUntilHeading = true;
+        } else {
+          section = sec;
+          cur = null;
+        }
+        return;
+      }
+      if (cur && ind > 0) { cur.children.push(line); return; }
+      const lm = t.match(LIST_RE);
+      if (cur && absorbBullets && lm) { cur.children.push(t); return; }
+      let text = lm ? t.slice(lm[0].length) : t;
+      let checked = null;
+      const cm = lm && text.match(CHECK_RE);
+      if (cm) { checked = cm[1] !== ' '; text = text.slice(cm[0].length); }
+      cur = { first: text, children: [], checked, section, isList: !!lm };
+      blocks.push(cur);
+      absorbBullets = /[：:]$/.test(text);
+      absorbUntilHeading = false;
     });
-    return out;
+
+    if (!title && blocks.length >= 2 && !blocks[0].isList && !blocks[0].children.length
+        && blocks[0].first.length <= 40 && TITLE_RE.test(blocks[0].first)) {
+      title = blocks.shift().first;
+    }
+
+    const items = blocks.map(b => {
+      const text = [b.first, ...dedent(b.children)].join('\n').trim();
+      const due = parseDue(b.first) || parseDue(text);
+      let type;
+      if (b.checked === true) type = 'log';
+      else if (b.section.type) type = b.section.type;
+      else if (b.checked === false) type = guessType(text, due) === 'remind' ? 'remind' : 'todo';
+      else type = guessType(text, due);
+      return { text, type, domain: b.section.domain, project: b.section.project, due, section: b.section.label || '' };
+    });
+    return { title, items };
   }
 
   function organize() {
-    const rawLines = $('raw-input').value.split('\n').map(l => l.replace(/\s+$/, '')).filter(l => l.trim());
-    if (!rawLines.length) { alert('先寫點內容 😊'); return; }
-    let title = '';
-    if (rawLines.length >= 2 && !CONT_RE.test(rawLines[0]) && rawLines[0].length <= 40 && TITLE_RE.test(rawLines[0])) {
-      title = rawLines.shift().trim();
-    }
-    const { domain, project } = splitCat($('default-cat').value);
-    draft = {
-      title,
-      items: joinContinuations(rawLines).map(text => {
-        const due = parseDue(text);
-        return { text, type: guessType(text, due), domain, project, due };
-      }),
-    };
-    if (!draft.items.length && title) {
-      draft.items = [{ text: title, type: guessType(title, parseDue(title)), domain, project, due: parseDue(title) }];
+    const raw = $('raw-input').value;
+    if (!raw.trim()) { alert('先寫點內容 😊'); return; }
+    if ($('raw-preview').style.display !== 'none') togglePreview();
+    draft = parseBatch(raw, splitCat($('default-cat').value));
+    if (!draft.items.length && draft.title) {
+      const text = draft.title, due = parseDue(text), base = splitCat($('default-cat').value);
+      draft.items = [{ text, type: guessType(text, due), domain: base.domain, project: base.project, due, section: '' }];
       draft.title = '';
     }
     $('compose').style.display = 'none';
@@ -656,7 +936,8 @@ select, input[type=date] {
       const invalid = it.type === 'remind' && !it.due;
       return `
       <div class="item-card${invalid ? ' invalid' : ''}">
-        <div class="item-text">${esc(it.text)}</div>
+        ${it.section ? `<div class="item-section">§ ${esc(it.section)}</div>` : ''}
+        <div class="item-text md">${mdToHtml(it.text)}</div>
         <div class="chip-row">
           ${Object.entries(TYPES).map(([k, v]) =>
             `<button class="chip${it.type === k ? ' on' : ''}" onclick="setType(${i},'${k}')">${v.icon} ${v.label}</button>`).join('')}
@@ -682,15 +963,15 @@ select, input[type=date] {
   function removeItem(i) { draft.items.splice(i, 1); if (!draft.items.length) backToCompose(); else renderReview(); }
   function splitItem(i) {
     const base = draft.items[i];
-    const parts = base.text.split('\n').map(s => s.replace(/^\s*([-•*·‧]|\d{1,2}[.)、．]|[（(]\d{1,2}[)）])\s*/, '').trim()).filter(Boolean);
-    const items = parts.map(text => { const due = parseDue(text); return { text, type: guessType(text, due), domain: base.domain, project: base.project, due }; });
+    const parts = base.text.split('\n').map(s => s.trim().replace(LIST_RE, '').replace(CHECK_RE, '').trim()).filter(Boolean);
+    const items = parts.map(text => { const due = parseDue(text); return { text, type: guessType(text, due), domain: base.domain, project: base.project, due, section: base.section || '' }; });
     draft.items.splice(i, 1, ...items);
     renderReview();
   }
   function demoteTitle() {
     const text = draft.title.trim();
     const base = draft.items[0] || { domain: '總務', project: '' };
-    if (text) { const due = parseDue(text); draft.items.unshift({ text, type: guessType(text, due), domain: base.domain, project: base.project, due }); }
+    if (text) { const due = parseDue(text); draft.items.unshift({ text, type: guessType(text, due), domain: base.domain, project: base.project, due, section: '' }); }
     draft.title = '';
     renderReview();
   }
@@ -714,6 +995,7 @@ select, input[type=date] {
       domain: it.domain,
       project: it.project,
       due: (it.type === 'todo' || it.type === 'remind') ? (it.due || '') : '',
+      section: it.section || '',
     }));
     const now = new Date();
     const title = draft.title.trim();
@@ -838,8 +1120,8 @@ select, input[type=date] {
               <div class="log-item">
                 <span class="log-item-icon">${(TYPES[i.type] || TYPES.log).icon}</span>
                 <div class="log-item-body">
-                  <div class="log-item-text">${esc(i.text)}</div>
-                  <div class="log-item-meta">${esc((TYPES[i.type] || TYPES.log).label)} · ${esc(catLabel(i))}${i.due ? ` · <span class="due">截止 ${shortDue(i.due)}</span>` : ''}</div>
+                  <div class="log-item-text md">${mdToHtml(i.text)}</div>
+                  <div class="log-item-meta">${esc((TYPES[i.type] || TYPES.log).label)} · ${esc(catLabel(i))}${i.section ? ` · § ${esc(i.section)}` : ''}${i.due ? ` · <span class="due">截止 ${shortDue(i.due)}</span>` : ''}</div>
                 </div>
               </div>`).join('')}
           </div>`;
@@ -850,8 +1132,8 @@ select, input[type=date] {
               <span class="log-time">${esc(e.time)}</span>
               ${isAuto(e) ? '<span class="log-tag">🤖 自動回顧</span>' : ''}
             </div>
-            <div class="log-task">${escBr(e.task)}</div>
-            ${e.note ? `<div class="log-note">${escBr(e.note)}</div>` : ''}
+            <div class="log-task md">${mdToHtml(e.task)}</div>
+            ${e.note ? `<div class="log-note md">${mdToHtml(e.note)}</div>` : ''}
           </div>`;
       }
       return html;
@@ -944,12 +1226,12 @@ select, input[type=date] {
         e.items.forEach(i => rows.push({
           date, time: e.time, title: e.title || '',
           type: (TYPES[i.type] || TYPES.log).label, domain: i.domain, project: i.project || '',
-          due: i.due || '', text: i.text,
+          due: i.due || '', section: i.section || '', text: i.text,
         }));
       } else {
         rows.push({
           date, time: e.time, title: '',
-          type: e.mood === '🤖 自動' ? '自動回顧' : '', domain: '', project: '', due: '',
+          type: e.mood === '🤖 自動' ? '自動回顧' : '', domain: '', project: '', due: '', section: '',
           text: e.task + (e.note ? '\n' + e.note : ''),
         });
       }
@@ -1001,8 +1283,8 @@ select, input[type=date] {
       content = parts.join('\n');
       ext = 'md'; mime = 'text/markdown';
     } else {
-      const rows = [['日期', '時間', '標題', '類型', '主領域', '所屬專案', '截止日', '內容']];
-      flattenRows(entries).forEach(r => rows.push([r.date, r.time, r.title, r.type, r.domain, r.project, r.due, r.text]));
+      const rows = [['日期', '時間', '標題', '小節', '類型', '主領域', '所屬專案', '截止日', '內容']];
+      flattenRows(entries).forEach(r => rows.push([r.date, r.time, r.title, r.section, r.type, r.domain, r.project, r.due, r.text]));
       content = '﻿' + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
       ext = 'csv'; mime = 'text/csv';
     }
@@ -1020,10 +1302,11 @@ select, input[type=date] {
 
   // ── 啟動 ──
   $('default-cat').innerHTML = catOptions('總務|');
-  $('raw-input').addEventListener('input', () => { autoGrow(); saveDraft(); });
+  $('raw-input').addEventListener('input', e => { continueList(e); autoGrow(); saveDraft(); });
   $('default-cat').addEventListener('change', saveDraft);
   $('raw-input').addEventListener('keydown', e => {
     if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); organize(); }
+    else if (e.key === 'Tab') { e.preventDefault(); mdIndent(e.shiftKey ? -1 : 1); }
   });
   restoreDraft();
   autoGrow();
